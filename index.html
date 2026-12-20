@@ -11,6 +11,12 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#e7eedf">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="숨결">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23fbf6ee'/%3E%3Ccircle cx='40' cy='25' r='7' fill='%23f4c8a8'/%3E%3Cpath d='M8 37 Q16 32 24 37 T40 37 T56 37' fill='none' stroke='%234f8a8b' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -156,6 +162,39 @@ details.why ul { margin: 10px 0 0; padding-left: 18px; display: grid; gap: 6px; 
 .door { max-width: 400px !important; width: 100%; height: 100%; justify-content: space-between; padding-block: 9vh 22px; box-sizing: border-box; gap: 0 !important; }
 .door .btn { width: 100%; max-width: 300px; }
 @media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
+
+/* ---------- 홈 화면 앱 · 알림 ---------- */
+.top-r { display: flex; gap: 6px; align-items: center; }
+.chip.bell { display: inline-flex; align-items: center; gap: 4px; padding: 6px 11px; }
+.chip.bell svg, .home-cta svg { width: 16px; height: 16px; flex: none; }
+.chip.bell.on { background: #fff; border-color: var(--accent); color: var(--accent); }
+.home-cta { padding-left: 12px; }
+#remind { position: fixed; inset: 0; z-index: 8; display: flex; align-items: flex-end; justify-content: center; background: rgba(30,46,48,.32); padding: 0 max(12px, env(safe-area-inset-right, 0px)) max(12px, env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px)); }
+.sheet { width: min(420px, 100%); max-height: 88vh; overflow: auto; box-sizing: border-box; background: var(--cream); border-radius: 24px; padding: 22px 20px 18px; display: grid; gap: 14px; color: var(--ink); animation: rise .35s ease both; box-shadow: 0 -8px 40px rgba(20,40,42,.18); }
+@keyframes rise { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .sheet { animation: none; } }
+.sheet h2 { margin: 0; font-family: var(--f-display); font-size: 20px; line-height: 1.4; }
+.sheet p { margin: 0; font-size: 14px; line-height: 1.65; color: var(--ink-soft); }
+.sheet .x { justify-self: end; margin: -8px -6px -6px 0; font: inherit; font-size: 13px; background: none; border: 0; color: var(--ink-soft); padding: 6px; cursor: pointer; }
+.r-row { display: flex; align-items: center; gap: 12px; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; }
+.r-row .r-txt { flex: 1; display: grid; gap: 2px; }
+.r-row b { font-family: var(--f-display); font-size: 15px; }
+.r-row small { font-size: 12px; color: var(--ink-soft); }
+.r-row input[type=time] { font: inherit; font-size: 15px; color: var(--ink); border: 1px solid var(--line); border-radius: 10px; padding: 6px 8px; background: var(--cream); font-variant-numeric: tabular-nums; }
+.r-row input[type=checkbox] { width: 22px; height: 22px; accent-color: var(--accent); flex: none; }
+.r-row.off { opacity: .55; }
+.sheet .btn { width: 100%; padding: 13px; font-size: 15px; }
+.sheet .ghost { font: inherit; font-size: 13.5px; background: none; border: 0; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 4px; }
+.sheet .links { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+.sheet .msg { font-size: 13px; color: var(--accent); text-align: center; min-height: 1.3em; }
+.steps-i { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; counter-reset: i; }
+.steps-i li { display: flex; gap: 12px; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; font-size: 14px; line-height: 1.5; counter-increment: i; }
+.steps-i li::before { content: counter(i); flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; font-family: var(--f-display); font-size: 14px; }
+.steps-i svg { width: 20px; height: 20px; vertical-align: -4px; color: #2f7ff6; }
+.preview-note { display: flex; gap: 10px; align-items: center; background: #fff; border-radius: 16px; padding: 10px 12px; border: 1px solid var(--line); }
+.preview-note img { width: 38px; height: 38px; border-radius: 9px; }
+.preview-note div { display: grid; gap: 1px; font-size: 13px; }
+.preview-note b { font-size: 13.5px; }
 </style>
 
 <canvas id="sea" aria-label="바닷가 모래. 손가락이나 마우스로 모래 위에 글씨를 쓸 수 있어요"></canvas>
@@ -176,6 +215,7 @@ details.why ul { margin: 10px 0 0; padding-left: 18px; display: grid; gap: 6px; 
         <button data-min="3" aria-pressed="false">3분 · 충분히</button>
       </div>
       <button class="btn" id="enter">바닷가로 들어가기</button>
+      <button class="snd home-cta" id="introHome" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 8v6M9 11h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>홈 화면에 숨결 두기</span></button>
       <button class="snd" id="introSound" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span id="introSoundLabel">파도 소리 켜기</span></button>
     </div>
   </div>
@@ -189,10 +229,47 @@ details.why ul { margin: 10px 0 0; padding-left: 18px; display: grid; gap: 6px; 
   </div>
 </div>
 
+<div id="remind" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="rTitle">
+    <button class="x" id="rClose">닫기</button>
+
+    <div id="rInstall" hidden style="display:grid;gap:14px">
+      <h2 id="rTitle">홈 화면에 숨결을 두면<br>알림도 받을 수 있어요</h2>
+      <p>아이폰은 홈 화면에 둔 숨결에서만 알림이 와요. 한 번만 해 두면 앱처럼 바로 열려요.</p>
+      <ol class="steps-i">
+        <li><span>사파리 아래쪽 <b>공유 버튼</b> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 11H5v10h14V11h-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg> 을 눌러요</span></li>
+        <li><span>목록을 조금 내려서 <b>홈 화면에 추가</b>를 눌러요</span></li>
+        <li><span>홈 화면에 생긴 <b>숨결</b>을 열고, 위의 🔔를 눌러요</span></li>
+      </ol>
+      <p id="rInApp" hidden>지금은 다른 앱 안에서 열려 있어요. 오른쪽 아래(또는 위) 메뉴에서 <b>Safari로 열기</b>를 먼저 눌러 주세요.</p>
+      <button class="btn" id="rInstallBtn" hidden>홈 화면에 추가하기</button>
+    </div>
+
+    <div id="rSet" hidden style="display:grid;gap:14px">
+      <h2>숨 고를 시간을 알려 드릴게요</h2>
+      <p>정한 시간에 “숨 고를 시간이에요” 하고 살짝 알려 드려요. 모래에 쓴 글은 알림에도 어디에도 남지 않아요.</p>
+      <label class="r-row" id="rowNight"><input type="checkbox" id="chkNight" checked><span class="r-txt"><b>잠들기 전</b><small>오늘의 근심을 내려놓고 자요</small></span><input type="time" id="tNight" value="22:30" step="300"></label>
+      <label class="r-row" id="rowDay"><input type="checkbox" id="chkDay"><span class="r-txt"><b>쉬는 시간</b><small>낮에 잠깐 숨 돌리기</small></span><input type="time" id="tDay" value="15:00" step="300"></label>
+      <div class="preview-note" aria-label="알림 미리보기"><img src="icons/icon-192.png" alt=""><div><b>숨결</b><span>잠들기 전, 숨 고를 시간이에요 🌙</span></div></div>
+      <button class="btn" id="rSave">알림 켜기</button>
+      <div class="links"><button class="ghost" id="rTest" hidden>지금 테스트 알림 받기</button><button class="ghost" id="rOff" hidden>알림 끄기</button></div>
+      <p class="msg" id="rMsg" aria-live="polite"></p>
+    </div>
+
+    <div id="rNo" hidden style="display:grid;gap:14px">
+      <h2>이 화면에서는 알림을 켤 수 없어요</h2>
+      <p id="rNoText">아이폰은 iOS 16.4 이상에서, 홈 화면에 둔 숨결로 알림을 받을 수 있어요. 설정 &gt; 일반 &gt; 소프트웨어 업데이트를 확인해 주세요.</p>
+    </div>
+  </div>
+</div>
+
 <div id="app">
   <header class="top">
     <div class="brand">숨결<small id="modeName">한숨 호흡 · 1분</small></div>
-    <button class="chip" id="sound" aria-pressed="true">파도 소리 끄기</button>
+    <div class="top-r">
+      <button class="chip bell" id="bell" aria-label="숨 고를 시간 알림" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a5 5 0 0 0-5 5v3.2c0 .9-.3 1.8-.9 2.5L5 15h14l-1.1-1.3a3.9 3.9 0 0 1-.9-2.5V8a5 5 0 0 0-5-5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 18a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span id="bellLabel">알림</span></button>
+      <button class="chip" id="sound" aria-pressed="true">파도 소리 끄기</button>
+    </div>
   </header>
 
   <section class="guide" aria-live="polite">
@@ -223,6 +300,7 @@ details.why ul { margin: 10px 0 0; padding-left: 18px; display: grid; gap: 6px; 
       <button class="chip solid" id="start" hidden>숨 고르기 시작</button>
       <button class="chip" id="stop" hidden>여기까지 할게요</button>
       <button class="chip solid" id="again" hidden>한 번 더 숨 고르기</button>
+      <button class="chip" id="endBell" hidden>🔔 매일 숨 고를 시간 알려 줘요</button>
     </div>
   </section>
 </div>
@@ -724,8 +802,8 @@ document.body.classList.add('at-intro');
     }, i * 180);
   }
   // 내 주소(GitHub Pages)로 열었을 때: Supabase로 함께 기능을 이어요
-  const SB_URL = 'https://phnvyoqmsgpomczmhiwj.supabase.co';
-  const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBobnZ5b3Ftc2dwb21jem1oaXdqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM0Njg0MjQsImV4cCI6MjEwOTA0NDQyNH0.39zhuX7_Zy5AqXeHLKb_xnkwhmIq8HHBH_XtY4aZGk8';
+  const SB_URL = 'https://neoisnzhuilcfqrgnewy.supabase.co';
+  const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5lb2lzbnpodWlsY2ZxcmduZXd5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ3NzA5MTUsImV4cCI6MjExMDM0NjkxNX0.JzEnsJ9gOq5gxT2LPBLffIOjhhm5hv1i_BX9OG86BQY';
   let sbRelease = null, mineInFlight = 0, sbLog = () => {};
   // 방문 통계용 익명 번호 (이름·글 내용은 보내지 않아요)
   let vid = ''; try { vid = localStorage.getItem('sumgyeol-vid') || ''; if (!vid) { vid = 'v' + Math.random().toString(36).slice(2, 12) + Date.now().toString(36); localStorage.setItem('sumgyeol-vid', vid); } } catch (e) { vid = 'v' + Math.random().toString(36).slice(2, 14); }
@@ -733,9 +811,9 @@ document.body.classList.add('at-intro');
     try {
       if (!window.supabase || !window.supabase.createClient) return;
       const sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: false } });
-      const { data } = await sb.from('sea').select('total').eq('id', 1).maybeSingle();
+      const { data } = await sb.from('sg_sea').select('total').eq('id', 1).maybeSingle();
       if (data) { allTotal = +data.total || 0; renderTogether(); }
-      sb.channel('sea-total').on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'sea' }, msg => {
+      sb.channel('sea-total').on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'sg_sea' }, msg => {
         const n = +(msg.new && msg.new.total) || 0;
         if (n > allTotal) { if (mineInFlight > 0) mineInFlight--; else spark(Math.min(5, (n - allTotal) * 2)); }
         allTotal = Math.max(allTotal, n); renderTogether();
@@ -743,12 +821,12 @@ document.body.classList.add('at-intro');
       const here = sb.channel('sumgyeol-here', { config: { presence: { key: Math.random().toString(36).slice(2) } } });
       here.on('presence', { event: 'sync' }, () => { herePeople = Object.keys(here.presenceState()).length; renderTogether(); })
         .subscribe(st => { if (st === 'SUBSCRIBED') here.track({ at: Date.now() }).catch(() => {}); });
-      sbLog = kind => { try { sb.rpc('log_event', { p_kind: kind, p_visitor: vid }).then(() => {}, () => {}); } catch (e) {} };
+      sbLog = kind => { try { sb.rpc('sg_log_event', { p_kind: kind, p_visitor: vid }).then(() => {}, () => {}); } catch (e) {} };
       sbLog('visit');
       sbRelease = async () => {
         mineInFlight++; sbLog('release');
         try {
-          const { data: n, error } = await sb.rpc('release_worry');
+          const { data: n, error } = await sb.rpc('sg_release_worry');
           if (!error && typeof n === 'number') { allTotal = Math.max(allTotal, n); renderTogether(); }
           else { mineInFlight = Math.max(0, mineInFlight - 1); allTotal++; renderTogether(); }
         } catch (e) { mineInFlight = Math.max(0, mineInFlight - 1); }
@@ -1252,6 +1330,130 @@ void main(){
     requestAnimationFrame(loop);
   }
   requestAnimationFrame(loop);
+})();
+</script>
+
+
+<script>
+/* ---------- 홈 화면 앱(PWA) · 숨 고를 시간 알림 ---------- */
+(() => {
+  const $ = id => document.getElementById(id);
+  const SB_URL = 'https://neoisnzhuilcfqrgnewy.supabase.co';
+  const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5lb2lzbnpodWlsY2ZxcmduZXd5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ3NzA5MTUsImV4cCI6MjExMDM0NjkxNX0.JzEnsJ9gOq5gxT2LPBLffIOjhhm5hv1i_BX9OG86BQY';
+  const VAPID = 'BB3j2742uSC7F4Cp004u9VYP0FV3O7eMqR7vsrHMcMprPTdJJDHCN0kaZeHBwBEggMSKqijA9dqhWUYe4bl1pUo';
+  const FN = SB_URL + '/functions/v1/sumgyeol-push';
+  const ua = navigator.userAgent;
+  // 토스 미니앱 안에서는 토스가 알림을 맡아요. 이 부분은 꺼 둬요.
+  const IN_TOSS = !!window.__SG_TOSS || /TossApp|toss-app/i.test(ua);
+  const IOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const IN_APP = /KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line\/|DaumApps|everytimeApp/i.test(ua);
+  const STANDALONE = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  const PERM = () => ('Notification' in window ? Notification.permission : 'default');
+  const CAN_PUSH = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+  let reg = null, sub = null, deferredPrompt = null;
+  let vid = ''; try { vid = localStorage.getItem('sumgyeol-vid') || ''; } catch (e) {}
+  const rpc = (fn, args) => fetch(SB_URL + '/rest/v1/rpc/' + fn, { method: 'POST', headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(args) });
+  const log = kind => { if (vid) rpc('sg_log_event', { p_kind: kind, p_visitor: vid }).catch(() => {}); };
+  if (IN_TOSS) return;
+
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js', { scope: './' }).then(r => { reg = r; return r.pushManager && r.pushManager.getSubscription(); })
+      .then(s => { sub = s || null; paint(); }).catch(() => {});
+  }
+  if (STANDALONE) { try { if (!localStorage.getItem('sg-installed')) { localStorage.setItem('sg-installed', '1'); setTimeout(() => log('install'), 1500); } } catch (e) {} }
+  if (/[?&]from=push/.test(location.search)) { setTimeout(() => log('push_open'), 1500); history.replaceState(null, '', location.pathname + location.hash); }
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; paint(); });
+
+  // 저장된 시간
+  let pref = { night: true, tNight: '22:30', day: false, tDay: '15:00' };
+  try { Object.assign(pref, JSON.parse(localStorage.getItem('sg-remind') || '{}')); } catch (e) {}
+  const times = () => [pref.night && pref.tNight, pref.day && pref.tDay].filter(Boolean);
+  const label = t => { const [h, m] = t.split(':').map(Number); return (h < 12 ? '오전 ' : '오후 ') + ((h % 12) || 12) + '시' + (m ? ' ' + m + '분' : ''); };
+
+  const iosNeedsInstall = IOS && !STANDALONE;
+  function paint() {
+    const bell = $('bell'), on = !!sub && PERM() === 'granted';
+    bell.hidden = false;
+    bell.classList.toggle('on', on);
+    $('bellLabel').textContent = on ? times().map(label).join(' · ') || '알림' : '알림';
+    $('introHome').hidden = STANDALONE || !(IOS || deferredPrompt);
+    endBellSync();
+  }
+  function endBellSync() {
+    const on = !!sub && CAN_PUSH && PERM() === 'granted';
+    $('endBell').hidden = $('again').hidden || on;
+  }
+  new MutationObserver(endBellSync).observe($('again'), { attributes: true, attributeFilter: ['hidden'] });
+
+  function open(view) {
+    ['rInstall', 'rSet', 'rNo'].forEach(id => { $(id).hidden = id !== view; });
+    if (view === 'rInstall') { $('rInApp').hidden = !IN_APP; $('rInstallBtn').hidden = !deferredPrompt; }
+    if (view === 'rSet') fill();
+    $('remind').hidden = false;
+  }
+  function choose() {
+    if (iosNeedsInstall) return open('rInstall');
+    if (!CAN_PUSH) { $('rNoText').textContent = IN_APP ? '지금은 다른 앱 안에서 열려 있어요. 메뉴에서 기본 브라우저(사파리·크롬)로 연 다음 다시 눌러 주세요.' : IOS ? '아이폰은 iOS 16.4 이상에서, 홈 화면에 둔 숨결로 알림을 받을 수 있어요. 설정 > 일반 > 소프트웨어 업데이트를 확인해 주세요.' : '이 브라우저는 알림을 지원하지 않아요. 크롬이나 사파리로 열어 주세요.'; return open('rNo'); }
+    open('rSet');
+  }
+  function fill() {
+    $('chkNight').checked = pref.night; $('tNight').value = pref.tNight;
+    $('chkDay').checked = pref.day; $('tDay').value = pref.tDay;
+    rows();
+    const on = !!sub && PERM() === 'granted';
+    $('rSave').textContent = on ? '시간 저장하기' : '알림 켜기';
+    $('rTest').hidden = !on; $('rOff').hidden = !on;
+    $('rMsg').textContent = PERM() === 'denied' ? '알림이 꺼져 있어요. 설정 > 알림 > 숨결에서 허용해 주세요.' : '';
+  }
+  function rows() { $('rowNight').classList.toggle('off', !$('chkNight').checked); $('rowDay').classList.toggle('off', !$('chkDay').checked); }
+  ['chkNight', 'chkDay'].forEach(id => $(id).addEventListener('change', rows));
+
+  const b64 = s => { const p = '='.repeat((4 - s.length % 4) % 4), r = atob((s + p).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from([...r].map(c => c.charCodeAt(0))); };
+  async function save() {
+    const msg = $('rMsg');
+    pref = { night: $('chkNight').checked, tNight: $('tNight').value || '22:30', day: $('chkDay').checked, tDay: $('tDay').value || '15:00' };
+    if (!times().length) { msg.textContent = '알림 받을 시간을 하나 이상 골라 주세요'; return; }
+    try { localStorage.setItem('sg-remind', JSON.stringify(pref)); } catch (e) {}
+    $('rSave').disabled = true; msg.textContent = '바다에 알림을 맡기는 중…';
+    try {
+      const perm = PERM() === 'granted' ? 'granted' : await Notification.requestPermission();
+      if (perm !== 'granted') { msg.textContent = '알림을 허용해야 알려 드릴 수 있어요. 설정 > 알림 > 숨결에서 켤 수 있어요.'; return; }
+      reg = reg || await navigator.serviceWorker.ready;
+      sub = await reg.pushManager.getSubscription() || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64(VAPID) });
+      const j = sub.toJSON();
+      const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone) || 'Asia/Seoul';
+      const r = await rpc('sg_push_save', { p_endpoint: j.endpoint, p_p256dh: j.keys.p256dh, p_auth: j.keys.auth, p_times: times(), p_tz: tz });
+      if (!r.ok) throw new Error('save ' + r.status);
+      log('push_on');
+      msg.textContent = '좋아요! 매일 ' + times().map(label).join(', ') + '에 알려 드릴게요 🌊';
+      fill(); msg.textContent = '좋아요! 매일 ' + times().map(label).join(', ') + '에 알려 드릴게요 🌊';
+      paint();
+    } catch (e) {
+      msg.textContent = '알림을 켜지 못했어요. 잠시 뒤 다시 눌러 주세요.';
+    } finally { $('rSave').disabled = false; }
+  }
+  async function test() {
+    if (!sub) return;
+    $('rTest').disabled = true; $('rMsg').textContent = '테스트 알림을 보냈어요. 잠시 뒤 도착해요';
+    try { const r = await fetch(FN, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ test: sub.endpoint }) }); const j = await r.json(); if (!j.ok) $('rMsg').textContent = '알림을 보내지 못했어요. 알림을 껐다가 다시 켜 주세요.'; }
+    catch (e) { $('rMsg').textContent = '알림을 보내지 못했어요. 인터넷 연결을 확인해 주세요.'; }
+    finally { $('rTest').disabled = false; }
+  }
+  async function off() {
+    try { if (sub) { await rpc('sg_push_delete', { p_endpoint: sub.endpoint }); await sub.unsubscribe(); } } catch (e) {}
+    sub = null; log('push_off'); fill(); $('rMsg').textContent = '알림을 껐어요. 언제든 다시 켤 수 있어요'; paint();
+  }
+  $('bell').addEventListener('click', choose);
+  $('endBell').addEventListener('click', choose);
+  $('introHome').addEventListener('click', e => { e.stopPropagation(); if (deferredPrompt) { deferredPrompt.prompt(); deferredPrompt.userChoice.finally(() => { deferredPrompt = null; paint(); }); } else open('rInstall'); });
+  $('rInstallBtn').addEventListener('click', () => { if (deferredPrompt) { deferredPrompt.prompt(); deferredPrompt.userChoice.finally(() => { deferredPrompt = null; $('remind').hidden = true; paint(); }); } });
+  $('rSave').addEventListener('click', save);
+  $('rTest').addEventListener('click', test);
+  $('rOff').addEventListener('click', off);
+  $('rClose').addEventListener('click', () => { $('remind').hidden = true; });
+  $('remind').addEventListener('click', e => { if (e.target === $('remind')) $('remind').hidden = true; });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') $('remind').hidden = true; });
+  paint();
 })();
 </script>
 
