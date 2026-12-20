@@ -17,6 +17,6 @@ window.sgToss = {
     try { return await requestNotificationAgreement(); } catch (e) { return null; }
   },
   async share(text) {
-    try { const link = await getTossShareLink('intoss://sumgyeol'); await share({ message: text + '\n' + link }); } catch (e) {}
+    try { const link = await getTossShareLink('intoss://sumgyeol-sea'); await share({ message: text + '\n' + link }); } catch (e) {}
   },
 };
