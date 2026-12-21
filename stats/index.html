@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f6efe4">
+<title>숨결 대시보드</title>
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap">
+<style>
+:root { --ink:#2f4245; --soft:#6b7b7c; --line:#e2d8c8; --card:#fffdf8; --bg:#f6efe4; --sea:#4f8a8b; --sea2:#9cc3c2; --sun:#e9a37c; --f-d:'Gowun Batang',serif; --f-b:'Gowun Dodum','Apple SD Gothic Neo',sans-serif; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--f-b); word-break:keep-all; -webkit-text-size-adjust:100%; }
+main { max-width: 560px; margin: 0 auto; padding: max(20px, env(safe-area-inset-top)) 16px 40px; display:grid; gap:14px; }
+header { display:flex; align-items:center; gap:12px; padding: 4px 2px 6px; }
+header img { width:44px; height:44px; border-radius:12px; }
+h1 { font-family:var(--f-d); font-size:22px; margin:0; }
+header p { margin:2px 0 0; font-size:12.5px; color:var(--soft); }
+.refresh { margin-left:auto; font:inherit; font-size:13px; border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:999px; padding:7px 12px; cursor:pointer; }
+.hero { background: linear-gradient(160deg,#fbeee2 0%,#f3dcc8 45%,#a9cdcb 46%,#4f8a8b 100%); border-radius:22px; padding:20px 18px; color:#21383a; display:grid; gap:4px; }
+.hero small { font-size:13px; }
+.hero b { font-family:var(--f-d); font-size:44px; line-height:1.1; font-variant-numeric:tabular-nums; }
+.hero span { font-size:13.5px; color:#fff; text-shadow:0 1px 6px rgba(0,0,0,.25); margin-top:34px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:16px; display:grid; gap:12px; }
+.card h2 { margin:0; font-family:var(--f-d); font-size:16px; }
+.card .sub { margin:-8px 0 0; font-size:12px; color:var(--soft); }
+.tiles { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
+.tile { background:#fbf6ee; border-radius:14px; padding:12px; display:grid; gap:2px; }
+.tile small { font-size:12px; color:var(--soft); }
+.tile b { font-size:26px; font-family:var(--f-d); font-variant-numeric:tabular-nums; }
+.tile em { font-style:normal; font-size:11.5px; color:var(--sea); }
+.funnel { display:grid; gap:8px; }
+.frow { display:grid; grid-template-columns: 84px 1fr 44px; align-items:center; gap:8px; font-size:13px; }
+.frow .bar { height:14px; border-radius:7px; background:#efe7da; overflow:hidden; }
+.frow .bar i { display:block; height:100%; background:var(--sea); border-radius:7px; }
+.frow b { text-align:right; font-variant-numeric:tabular-nums; }
+svg { width:100%; height:auto; display:block; overflow:visible; }
+.legend { display:flex; gap:14px; font-size:12px; color:var(--soft); }
+.legend i { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:5px; vertical-align:-1px; }
+.src { display:flex; flex-wrap:wrap; gap:8px; }
+.src span { background:#fbf6ee; border-radius:999px; padding:6px 12px; font-size:13px; }
+.src b { font-variant-numeric:tabular-nums; }
+.note { font-size:12px; color:var(--soft); line-height:1.6; margin:0; }
+.err { text-align:center; padding:40px 10px; color:var(--soft); }
+.read { font-size:13.5px; line-height:1.7; margin:0; }
+.read li { margin-bottom:4px; }
+</style>
+</head>
+<body>
+<main id="m">
+  <header>
+    <img src="../icons/icon-192.png" alt="">
+    <div><h1>숨결 대시보드</h1><p id="upd">불러오는 중…</p></div>
+    <button class="refresh" id="rf">새로고침</button>
+  </header>
+  <div id="body"></div>
+</main>
+<script>
+(() => {
+  const SB = 'https://neoisnzhuilcfqrgnewy.supabase.co';
+  const KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5lb2lzbnpodWlsY2ZxcmduZXd5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ3NzA5MTUsImV4cCI6MjExMDM0NjkxNX0.JzEnsJ9gOq5gxT2LPBLffIOjhhm5hv1i_BX9OG86BQY';
+  const params = new URLSearchParams(location.hash.slice(1));
+  let k = params.get('k'); try { if (k) localStorage.setItem('sg-stats-k', k); else k = localStorage.getItem('sg-stats-k'); } catch (e) {}
+  const $ = id => document.getElementById(id);
+  const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.textContent = h; return e; };
+  const n = v => (+v || 0).toLocaleString('ko-KR');
+  const pct = (a, b) => b ? Math.round(a / b * 100) + '%' : '–';
+  const SRC = { toss: '토스', ios: '아이폰 웹', android: '안드로이드 웹', kakao: '카톡 링크', pc: '컴퓨터', unknown: '구분 전' };
+
+  async function load() {
+    $('upd').textContent = '불러오는 중…';
+    const body = $('body'); body.replaceChildren();
+    if (!k) { body.append(el('p', 'err', '열람 키가 없어요. 받은 링크 그대로 열어 주세요.')); $('upd').textContent = ''; return; }
+    try {
+      const r = await fetch(SB + '/rest/v1/rpc/sg_stats', { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_key: k }) });
+      if (!r.ok) throw new Error(r.status);
+      render(await r.json());
+    } catch (e) { body.append(el('p', 'err', '숫자를 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.')); $('upd').textContent = ''; }
+  }
+
+  function render(s) {
+    const body = $('body');
+    const t = new Date(s.now);
+    $('upd').textContent = t.toLocaleString('ko-KR', { month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' 기준';
+
+    const hero = el('section', 'hero');
+    hero.append(el('small', '', '지금까지 바다가 데려간 근심'), el('b', '', n(s.worries) + '개'), el('span', '', '숨을 끝까지 고른 사람 ' + n(s.breathers) + '명'));
+    body.append(hero);
+
+    // 오늘
+    const today = el('section', 'card'); today.append(el('h2', '', '오늘'));
+    const tt = el('div', 'tiles');
+    const tile = (label, v, extra) => { const d = el('div', 'tile'); d.append(el('small', '', label), el('b', '', n(v))); if (extra) d.append(el('em', '', extra)); return d; };
+    tt.append(tile('방문한 사람', s.today.visitors, '새 손님 ' + n(s.today.new) + '명'), tile('숨 고르기 완료', s.today.finishes, '시작 ' + n(s.today.starts) + '번'));
+    today.append(tt); body.append(today);
+
+    // 전체 흐름(퍼널)
+    const fun = el('section', 'card'); fun.append(el('h2', '', '들어와서 끝까지 숨 고르기까지'), el('p', 'sub', '처음부터 지금까지 합계예요'));
+    const fl = el('div', 'funnel');
+    const rows = [['방문한 사람', s.visitors], ['숨 고르기 시작', s.starts], ['끝까지 완료', s.finishes], ['근심 보냄', s.releases]];
+    const max = Math.max(1, ...rows.map(r => r[1]));
+    rows.forEach(([lab, v]) => { const fr = el('div', 'frow'); const bar = el('div', 'bar'); const i = el('i'); i.style.width = Math.max(2, v / max * 100) + '%'; bar.append(i); fr.append(el('span', '', lab), bar, el('b', '', n(v))); fl.append(fr); });
+    fun.append(fl, el('p', 'note', '시작한 사람 중 끝까지 한 비율 ' + pct(s.finishes, s.starts) + ' · 방문자 중 시작한 비율 ' + pct(s.starts, s.visitors)));
+    body.append(fun);
+
+    // 일별 추이
+    const daily = (s.daily || []).slice(); while (daily.length > 1 && !daily[0].visitors && !daily[0].finishes) daily.shift();
+    const dc = el('section', 'card'); dc.append(el('h2', '', '날마다'), el('p', 'sub', '방문한 사람과 숨 고르기 완료'));
+    dc.append(chart(daily));
+    const lg = el('div', 'legend'); lg.innerHTML = '<span><i style="background:#9cc3c2"></i>방문한 사람</span><span><i style="background:#2f6f70"></i>완료</span>'; dc.append(lg);
+    body.append(dc);
+
+    // 시간대
+    const hc = el('section', 'card'); hc.append(el('h2', '', '언제 들어오나요'), el('p', 'sub', '방문 시간대 (한국 시간)'));
+    hc.append(hours(s.hours || [])); body.append(hc);
+
+    // 다시 오게 만드는 장치
+    const ret = el('section', 'card'); ret.append(el('h2', '', '다시 오게 만드는 장치'));
+    const rt = el('div', 'tiles');
+    rt.append(tile('이틀 이상 온 사람', s.returning), tile('알림 켠 사람', s.push_subs), tile('홈 화면에 설치', s.installs), tile('알림 보고 들어옴', s.push_opens));
+    ret.append(rt); body.append(ret);
+
+    // 어디서
+    const sc = el('section', 'card'); sc.append(el('h2', '', '어디서 들어왔나요'));
+    const sw = el('div', 'src');
+    Object.entries(s.sources || {}).sort((a, b) => b[1] - a[1]).forEach(([key, v]) => { const sp = el('span'); sp.append((SRC[key] || key) + ' '); sp.append(el('b', '', n(v))); sw.append(sp); });
+    sc.append(sw, el('p', 'note', '12월 21일 낮 이전 기록은 토스와 웹을 나누지 않아서 "구분 전"으로 보여요. 이후 방문부터 토스·아이폰·카톡 링크로 나눠져요.'));
+    body.append(sc);
+
+    body.append(el('p', 'note', '이름이나 모래에 쓴 글은 어디에도 저장하지 않아요. 익명 번호로 센 숫자만 보여요. 같은 사람이 30분 안에 다시 열면 방문은 한 번으로 세요.'));
+  }
+
+  const NS = 'http://www.w3.org/2000/svg';
+  const sv = (t, a) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); return e; };
+  function chart(days) {
+    const W = 340, H = 150, P = 22, bw = Math.min(26, (W - P) / Math.max(days.length, 1) - 6);
+    const max = Math.max(1, ...days.map(d => d.visitors));
+    const svg = sv('svg', { viewBox: `0 0 ${W} ${H + 22}`, role: 'img', 'aria-label': '날짜별 방문자와 완료 수' });
+    [0, .5, 1].forEach(f => { const y = H - f * (H - 16); svg.append(sv('line', { x1: P, x2: W, y1: y, y2: y, stroke: '#eee5d7' })); const tx = sv('text', { x: P - 4, y: y + 4, 'text-anchor': 'end', 'font-size': 10, fill: '#8a9696' }); tx.textContent = Math.round(max * f); svg.append(tx); });
+    const step = (W - P) / days.length;
+    days.forEach((d, i) => {
+      const x = P + i * step + (step - bw) / 2;
+      const h1 = d.visitors / max * (H - 16), h2 = d.finishes / max * (H - 16);
+      svg.append(sv('rect', { x, y: H - h1, width: bw, height: Math.max(h1, d.visitors ? 2 : 0), rx: 4, fill: '#9cc3c2' }));
+      svg.append(sv('rect', { x: x + bw * .25, y: H - h2, width: bw * .5, height: Math.max(h2, d.finishes ? 2 : 0), rx: 3, fill: '#2f6f70' }));
+      if (d.visitors) { const v = sv('text', { x: x + bw / 2, y: H - h1 - 4, 'text-anchor': 'middle', 'font-size': 10, fill: '#2f4245' }); v.textContent = d.visitors; svg.append(v); }
+      const dt = new Date(d.d + 'T00:00:00');
+      if (days.length <= 7 || i % 2 === days.length % 2 || i === days.length - 1) { const tx = sv('text', { x: x + bw / 2, y: H + 15, 'text-anchor': 'middle', 'font-size': 10, fill: '#6b7b7c' }); tx.textContent = (dt.getMonth() + 1) + '/' + dt.getDate(); svg.append(tx); }
+    });
+    return svg;
+  }
+  function hours(hs) {
+    const W = 340, H = 90, bw = W / 24;
+    const max = Math.max(1, ...hs);
+    const svg = sv('svg', { viewBox: `0 0 ${W} ${H + 18}`, role: 'img', 'aria-label': '시간대별 방문 수' });
+    hs.forEach((v, h) => {
+      const hh = v / max * (H - 8);
+      const night = h >= 20 || h < 6;
+      svg.append(sv('rect', { x: h * bw + 1, y: H - hh, width: bw - 2, height: Math.max(hh, v ? 2 : 0), rx: 2, fill: night ? '#3f5a7a' : '#e9a37c' }));
+      if (h % 6 === 0) { const tx = sv('text', { x: h * bw + 1, y: H + 14, 'font-size': 10, fill: '#6b7b7c' }); tx.textContent = h + '시'; svg.append(tx); }
+    });
+    svg.append(sv('line', { x1: 0, x2: W, y1: H, y2: H, stroke: '#e2d8c8' }));
+    return svg;
+  }
+  $('rf').addEventListener('click', load);
+  load();
+})();
+</script>
+</body>
+</html>
