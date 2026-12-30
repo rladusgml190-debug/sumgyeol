@@ -10,16 +10,17 @@
 <meta property="og:image" content="https://rladusgml190-debug.github.io/sumgyeol/bamboo/og.png">
 <meta property="og:url" content="https://rladusgml190-debug.github.io/sumgyeol/bamboo/">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap">
 <style>
-/* Layout: one full-bleed WebGL bamboo grove; screen 1 = name + one-line how-to over a misted scrim, screen 2 = the grove with one shout button; reels = other people's shouts, one per screen, over the same live grove.
+/* Layout: one full-bleed WebGL bamboo grove; screen 1 = name + one-line how-to over a misted scrim, screen 2 = the grove with only a hold-to-shout button.
    Single deliberate look (misty daylight grove), so colors are set explicitly rather than themed. */
 *{box-sizing:border-box}
 :root{
   --mist:#b9cdb8; --ink:#f4f8ef; --ink-soft:rgba(244,248,239,.82); --shade:rgba(14,28,16,.55);
   --hot:#e0623f; --glass:rgba(18,34,20,.32); --glass-line:rgba(244,248,239,.35);
-  --f-display:"Pretendard Variable","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
-  --f-body:"Pretendard Variable","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --f-display:"Gowun Batang","Nanum Myeongjo",serif;
+  --f-body:"Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   color-scheme:light;
 }
 html,body{height:100%;margin:0}
@@ -34,8 +35,8 @@ body{background:var(--mist);color:var(--ink);font-family:var(--f-body);overflow:
 /* screen 1 */
 #intro{justify-content:flex-end;background:linear-gradient(180deg,rgba(185,205,184,.15) 0%,rgba(185,205,184,.05) 40%,rgba(12,26,14,.62) 100%)}
 .intro-inner{max-width:560px;display:flex;flex-direction:column;gap:14px;text-shadow:0 2px 18px var(--shade)}
-.eyebrow{font-size:15px;color:var(--ink-soft)}
-h1{font-family:var(--f-display);font-weight:800;font-size:clamp(56px,17vw,108px);line-height:1;margin:0;letter-spacing:-.04em}
+.eyebrow{font-size:13px;letter-spacing:.18em;color:var(--ink-soft)}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(56px,17vw,108px);line-height:1;margin:0;letter-spacing:.02em}
 .howto{font-size:17px;line-height:1.6;margin:0;color:var(--ink);max-width:26em;text-wrap:balance}
 .enter{align-self:flex-start;margin-top:10px;font-family:var(--f-display);font-weight:700;font-size:17px;color:#16301a;
   background:var(--ink);border:0;border-radius:999px;padding:14px 26px;cursor:pointer;box-shadow:0 8px 30px rgba(10,24,12,.3)}
@@ -53,56 +54,6 @@ h1{font-family:var(--f-display);font-weight:800;font-size:clamp(56px,17vw,108px)
 .mic:disabled{opacity:.45;cursor:default}
 .fail{position:fixed;inset:0;z-index:3;display:grid;place-items:center;padding:24px;text-align:center;background:var(--mist);color:#1d3320;font-size:16px}
 @media (prefers-reduced-motion: reduce){.screen{transition:none}}
-
-button,textarea{font-family:inherit}
-.pill{font-weight:600;font-size:15px;color:var(--ink);background:var(--glass);border:1.5px solid var(--glass-line);border-radius:999px;padding:12px 20px;min-height:46px;cursor:pointer;
-  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.pill.solid{background:var(--ink);color:#16301a;border-color:transparent;font-weight:700}
-.pill:disabled{opacity:.5;cursor:default}
-.pill:focus-visible,.rail button:focus-visible,.seg button:focus-visible,.link:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.link{background:none;border:0;color:var(--ink-soft);font-size:14px;padding:12px 8px;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-/* sheet after a shout, and the video preview */
-.sheet{position:fixed;left:0;right:0;bottom:0;z-index:5;margin:0 auto;max-width:520px;background:rgba(16,31,19,.9);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
-  border-radius:24px 24px 0 0;padding:22px 20px calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:14px;max-height:94dvh;overflow:auto;animation:up .35s ease}
-@keyframes up{from{transform:translateY(40px);opacity:0}}
-.sheet h2{margin:0;font-size:20px;font-weight:700;letter-spacing:-.02em}
-.sheet textarea{width:100%;resize:none;border:1.5px solid var(--glass-line);border-radius:14px;background:rgba(244,248,239,.08);color:var(--ink);font-size:20px;font-weight:600;line-height:1.4;padding:12px 14px}
-.sheet textarea::placeholder{color:rgba(244,248,239,.6);font-weight:400}
-.sheet textarea:focus{outline:2px solid var(--ink)}
-.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:rgba(244,248,239,.1);border-radius:14px;padding:4px}
-.seg button{border:0;background:none;color:var(--ink-soft);font-size:14px;font-weight:600;min-height:44px;border-radius:11px;cursor:pointer}
-.seg button[aria-pressed="true"]{background:var(--ink);color:#16301a}
-.note{margin:0;font-size:13px;line-height:1.55;color:var(--ink-soft)}
-.note.err{color:#ffc2ae}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.sheet video{width:auto;max-width:100%;max-height:56dvh;aspect-ratio:9/16;align-self:center;border-radius:16px;background:#000}
-/* reels */
-#reels{position:fixed;inset:0;z-index:3;overflow-y:scroll;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none;outline:0}
-#reels::-webkit-scrollbar{display:none}
-.reel{position:relative;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;display:grid;place-items:center;
-  background:linear-gradient(180deg,rgba(10,22,12,.34),rgba(10,22,12,.2) 40%,rgba(10,22,12,.62))}
-.reel .say{margin:0;padding:0 78px 40px 24px;width:100%;max-width:760px;font-weight:800;font-size:clamp(30px,9.5vw,64px);line-height:1.22;letter-spacing:-.03em;text-align:left;
-  word-break:keep-all;overflow-wrap:anywhere;text-shadow:0 2px 24px rgba(8,20,10,.7)}
-.reel .say.long{font-size:clamp(24px,6.6vw,44px);line-height:1.32}
-.reel .say.boom{animation:boom .55s ease-out}
-@keyframes boom{0%{transform:scale(1)}25%{transform:scale(calc(1 + .12*var(--p,1))) rotate(calc(-1.2deg*var(--p,1)))}60%{transform:scale(calc(1 + .04*var(--p,1))) rotate(calc(.8deg*var(--p,1)))}}
-.rail{position:absolute;right:10px;bottom:calc(96px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:8px}
-.rail button{width:54px;min-height:56px;border:1.5px solid transparent;border-radius:18px;background:var(--glass);color:var(--ink);font-size:12px;font-weight:600;line-height:1.2;padding:5px 0;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.rail b{display:block;font-size:25px;font-weight:400;line-height:1.2;transition:transform .2s}
-.rail button[aria-pressed="true"]{background:rgba(244,248,239,.92);color:#16301a}
-.rail button[aria-pressed="true"] b{transform:scale(1.12)}
-.meta{position:absolute;left:24px;right:80px;bottom:calc(88px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;align-items:center;gap:0 4px;font-size:14px;color:var(--ink-soft)}
-.reel.end{text-align:center;align-content:center;gap:14px;padding:24px}
-.reel.end p{margin:0;max-width:22em;line-height:1.6}
-.reel.end .big{font-size:24px;font-weight:700;letter-spacing:-.02em}
-.reel.end a{color:var(--ink)}
-.bar{position:fixed;z-index:4;left:0;right:0;bottom:calc(20px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;pointer-events:none}
-.bar .pill{pointer-events:auto}
-.mic.rec~#listen,.mic:disabled~#listen{visibility:hidden}
-.row [hidden]+.pill{grid-column:1/-1}
-.making{line-height:1.5;position:fixed;z-index:5;left:0;right:0;bottom:calc(40px + env(safe-area-inset-bottom,0px));text-align:center;font-size:16px;font-weight:600;text-shadow:0 1px 12px var(--shade)}
-@media (max-height:620px){.rail button{min-height:44px;width:48px}.rail b{font-size:19px}.rail{gap:4px;bottom:76px}}
-@media (prefers-reduced-motion: reduce){.reel .say.boom,.sheet{animation:none}}
 </style>
 </head>
 <body>
@@ -113,7 +64,7 @@ button,textarea{font-family:inherit}
   <div class="intro-inner">
     <span class="eyebrow">임금님 귀는 당나귀 귀</span>
     <h1>대나무숲</h1>
-    <p class="howto">버튼을 누르고 하고 싶은 말을 크게 외치면, 숲이 메아리로 세 번 돌려줘요.</p>
+    <p class="howto">버튼을 꾹 누른 채 하고 싶은 말을 크게 외치고, 손을 떼면 숲이 메아리로 돌려줘요.</p>
     <button class="enter" id="enter" type="button">숲으로 들어가기</button>
   </div>
 </section>
@@ -121,33 +72,10 @@ button,textarea{font-family:inherit}
 <section class="screen" id="forest" aria-hidden="true">
   <span class="tag">대나무숲</span>
   <div class="dock">
-    <p class="status" id="status" aria-live="polite">바람이 불고 있어요. 준비되면 누르고 외쳐요.</p>
-    <button class="mic" id="mic" type="button">외치기</button>
-    <button class="pill" id="listen" type="button">다른 외침 듣기</button>
+    <p class="status" id="status" aria-live="polite">바람이 불고 있어요. 준비되면 꾹 누르고 외쳐요.</p>
+    <button class="mic" id="mic" type="button">누른 채로<br>외치기</button>
   </div>
 </section>
-
-<div id="reels" tabindex="-1" role="feed" aria-label="다른 사람들의 외침" hidden></div>
-<div class="bar" id="bar" hidden><button class="pill solid" id="shoutToo" type="button">나도 외치기</button></div>
-
-<div class="sheet" id="sheet" role="dialog" aria-labelledby="sheetT" hidden>
-  <h2 id="sheetT">숲이 들은 말</h2>
-  <textarea id="text" rows="2" maxlength="80" aria-label="외친 말" placeholder="외친 말을 글로 적어 주세요"></textarea>
-  <div class="seg" id="seg" role="group" aria-label="목소리 고르기">
-    <button type="button" data-v="low">바꾼 목소리</button><button type="button" data-v="raw">내 목소리</button><button type="button" data-v="none">글만</button>
-  </div>
-  <p class="note" id="note" aria-live="polite"></p>
-  <div class="row"><button class="pill solid" id="post" type="button">숲에 올리기</button><button class="pill" id="mkvideo" type="button">영상으로 공유하기</button></div>
-  <button class="link" id="again" type="button">그냥 바람에 날려 보내기</button>
-</div>
-
-<div class="making" id="making" role="status" hidden>메아리를 영상에 담고 있어요<br>화면을 켜 두고 잠시 기다려 주세요</div>
-<div class="sheet" id="vsheet" role="dialog" aria-labelledby="vT" hidden>
-  <h2 id="vT">영상이 완성됐어요</h2>
-  <video id="video" playsinline controls loop></video>
-  <div class="row"><button class="pill solid" id="share" type="button">공유하기</button><button class="pill" id="save" type="button">저장하기</button></div>
-  <button class="link" id="vclose" type="button">돌아가기</button>
-</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -327,38 +255,27 @@ const fall=[];for(let i=0;i<FALL;i++){fall.push({p:new THREE.Vector3(rand(-14,14
 fallMesh.castShadow=true;scene.add(fallMesh);
 
 /* ================= echo words as sprites flying between stalks ================= */
-const FONT='800 120px "Pretendard Variable","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
-function wrapText(g,text,max){const out=[];let line='';
-  for(const w of text.split(' ')){let word=w;
-    if(line&&g.measureText(line+' '+word).width<=max){line+=' '+word;continue}
-    if(line){out.push(line);line=''}
-    while(g.measureText(word).width>max){let n=word.length-1;while(n>1&&g.measureText(word.slice(0,n)).width>max)n--;out.push(word.slice(0,n));word=word.slice(n)}
-    line=word}
-  if(line)out.push(line);return out}
 async function wordSprite(text){
-  try{await Promise.race([document.fonts.load(FONT,text),new Promise(r=>setTimeout(r,600))])}catch(_){}
-  const c=document.createElement('canvas'),g=c.getContext('2d');g.font=FONT;
-  const lines=wrapText(g,text,1100),LH=148;
-  c.width=Math.ceil(Math.max(...lines.map(l=>g.measureText(l).width)))+80;c.height=lines.length*LH+56;
-  g.font=FONT;g.textBaseline='middle';g.textAlign='center';g.fillStyle='#fffaf0';g.shadowColor='rgba(255,240,210,.9)';
-  for(const blur of [28,0]){g.shadowBlur=blur;lines.forEach((l,i)=>g.fillText(l,c.width/2,28+LH*(i+.5)))}
+  try{await document.fonts.load('700 120px "Gowun Batang"')}catch(_){}
+  const c=document.createElement('canvas'),g=c.getContext('2d');g.font='700 120px "Gowun Batang","Nanum Myeongjo",serif';
+  const w=Math.ceil(g.measureText(text).width)+80;c.width=w;c.height=200;
+  g.font='700 120px "Gowun Batang","Nanum Myeongjo",serif';g.textBaseline='middle';
+  g.shadowColor='rgba(255,240,210,.9)';g.shadowBlur=28;g.fillStyle='#fffaf0';g.fillText(text,40,104);
+  g.shadowBlur=0;g.fillText(text,40,104);
   const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;
-  return {tex:t,aspect:c.width/c.height,lines:lines.length}}
+  return {tex:t,aspect:w/200}}
 const flyers=[];
-/* the shout comes back three times, each one farther away */
-const ECHO=[{d:3.8,o:1,y:2.2},{d:7.5,o:.72,y:2.8},{d:13,o:.46,y:3.2}];
-let flyRun=0;
-async function flyWords(text,gap,far){
-  const run=++flyRun,{tex,aspect,lines}=await wordSprite(text);
-  if(run!==flyRun)return;
+const ECHO=[{d:3.5,o:1,y:2.1},{d:7,o:.75,y:2.9},{d:11,o:.52,y:2.4},{d:16,o:.34,y:3.3}];
+async function flyWords(text,gap){
+  const {tex,aspect}=await wordSprite(text);
   ECHO.forEach((E,i)=>setTimeout(()=>{
-    if(run!==flyRun)return;
-    const D=E.d+(far?5:0),mat=new THREE.SpriteMaterial({map:tex,transparent:true,opacity:0,depthWrite:false,fog:true});
-    const sp=new THREE.Sprite(mat);const hgt=(.75+D*.03)*(lines*.8+.2);sp.scale.set(hgt*aspect,hgt,1);
+    const mat=new THREE.SpriteMaterial({map:tex,transparent:true,opacity:0,depthWrite:false,fog:true});
+    const sp=new THREE.Sprite(mat);const hgt=.9+E.d*.03;sp.scale.set(hgt*aspect,hgt,1);
     const fwd=new THREE.Vector3();camera.getWorldDirection(fwd);fwd.y=0;fwd.normalize();const right=new THREE.Vector3(-fwd.z,0,fwd.x);
-    const half=Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*D*camera.aspect+hgt*aspect*.6+1;
-    const center=camera.position.clone().addScaledVector(fwd,D);center.y=E.y;
-    flyers.push({sp,mat,center,right,half,dir:i%2?-1:1,t0:clock.elapsedTime,dur:reduce?1.2:3.4+i*.6,o:E.o*(far?.55:1)});
+    const half=Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*E.d*camera.aspect+hgt*aspect*.6+2;
+    const center=camera.position.clone().addScaledVector(fwd,E.d);center.y=E.y;
+    const dir=i%2?-1:1;
+    flyers.push({sp,mat,center,right,half,dir,t0:clock.elapsedTime,dur:reduce?1.2:3.4+i*.6,o:E.o});
     scene.add(sp);pulse+=.9*E.o;
   },i*gap*1000));
 }
@@ -368,13 +285,12 @@ let yaw=0,pitch=.18,lookYaw=0,lookPitch=0,drag=null;
 canvas.addEventListener('pointerdown',ev=>{drag={x:ev.clientX,y:ev.clientY,y0:lookYaw,p0:lookPitch}});
 addEventListener('pointermove',ev=>{if(!drag)return;lookYaw=THREE.MathUtils.clamp(drag.y0-(ev.clientX-drag.x)*.004,-.9,.9);lookPitch=THREE.MathUtils.clamp(drag.p0+(ev.clientY-drag.y)*.003,-.25,.75)});
 addEventListener('pointerup',()=>drag=null);
-let reelYaw=0;
 
 function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=w<h?60:48;camera.updateProjectionMatrix()}
 addEventListener('resize',resize);resize();
 
 /* ================= wind state shared by picture and sound ================= */
-let film=null,micLevel=0,pulse=0,gustSmooth=.3,nextGust=0,gustTarget=.3;
+let micLevel=0,pulse=0,gustSmooth=.3,nextGust=0,gustTarget=.3;
 function gustAt(t){if(t>nextGust){gustTarget=Math.random()<.3?rand(.6,1):rand(.15,.45);nextGust=t+rand(2.5,7)}
   gustSmooth+=(gustTarget-gustSmooth)*.012;return gustSmooth}
 
@@ -388,7 +304,7 @@ function frame(){
   sound(g);
   /* camera */
   const bob=reduce?0:Math.sin(t*.35)*.04;
-  yaw+=(lookYaw+reelYaw+Math.sin(t*.05)*.12-yaw)*.05;const pt=pitch+lookPitch;
+  yaw+=(lookYaw+Math.sin(t*.05)*.12-yaw)*.05;const pt=pitch+lookPitch;
   camera.position.set(CAM.x+Math.sin(t*.07)*.4+(Math.random()-.5)*micLevel*.04,CAM.y+bob+(Math.random()-.5)*micLevel*.04,CAM.z);
   tgt.set(Math.sin(yaw),Math.tan(pt)*1.0,-Math.cos(yaw)).add(camera.position);camera.lookAt(tgt);
   /* shafts shimmer */
@@ -406,7 +322,7 @@ function frame(){
     const e2=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
     F.sp.position.copy(F.center).addScaledVector(F.right,F.dir*(-F.half+2*F.half*e2));F.sp.position.y+=Math.sin(k*Math.PI)*.5;
     F.mat.opacity=F.o*Math.min(1,k*6,(1-k)*6)}
-  renderer.render(scene,camera);if(film)film();requestAnimationFrame(frame)}
+  renderer.render(scene,camera);requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 
 /* ================= sound ================= */
@@ -428,22 +344,13 @@ function initAudio(){if(ac)return;ac=new (window.AudioContext||window.webkitAudi
 function sound(g){if(!ac||ac.currentTime-lastSnd<.07)return;lastSnd=ac.currentTime;const n=ac.currentTime,w=U.uWind.value;
   windG.gain.setTargetAtTime(.18+g*.55+pulse*.25,n,.4);windF.frequency.setTargetAtTime(280+g*900+pulse*600,n,.5);
   rustleG.gain.setTargetAtTime((.015+Math.pow(Math.min(w,1.2),1.6)*.07)*(.45+Math.random()*.9),n,.05)}
-let playing=null;
-function stopEcho(){flyRun++;if(!playing)return;const p=playing;playing=null;clearTimeout(p.timer);
-  p.out.gain.setTargetAtTime(0,ac.currentTime,.05);setTimeout(()=>{p.srcs.forEach(s=>{try{s.stop()}catch(_){}});p.out.disconnect();p.wet.disconnect()},400)}
-/* buf: AudioBuffer or null (words only). Returns seconds between echoes and the total length. */
-function playEcho(buf,rate=1){stopEcho();const now=ac.currentTime+.05,len=buf?buf.duration/rate:1;
-  const gap=Math.min(9,Math.max(1.05,len*.95+.12)),total=gap*2+len+1.8;
-  const out=ac.createGain(),wet=ac.createGain();out.connect(master);wet.connect(reverb);
-  const run={out,wet,srcs:[]};playing=run;
-  if(buf)ECHO.forEach((E,i)=>{const src=ac.createBufferSource();src.buffer=buf;src.playbackRate.value=rate;
-    const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=9500/(1+i*1.6);
-    const gn=ac.createGain();gn.gain.value=[1,.62,.36][i];src.connect(f).connect(gn);let o=gn;
-    if(ac.createStereoPanner){const pn=ac.createStereoPanner();pn.pan.value=[0,-.6,.75][i];gn.connect(pn);o=pn}
-    o.connect(out);const w=ac.createGain();w.gain.value=.18+.2*i;o.connect(w).connect(wet);
-    src.start(now+i*gap);run.srcs.push(src)});
-  run.timer=setTimeout(()=>{if(playing===run)playing=null},total*1000+500);
-  return {gap,total}}
+function playEcho(buf){const now=ac.currentTime+.05,gap=Math.min(1.7,Math.max(.75,buf.duration*.9));
+  ECHO.forEach((E,i)=>{const src=ac.createBufferSource();src.buffer=buf;
+    const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=9500/(1+i*1.5);
+    const gn=ac.createGain();gn.gain.value=i?E.o*.85:1;src.connect(f).connect(gn);let out=gn;
+    if(ac.createStereoPanner){const pn=ac.createStereoPanner();pn.pan.value=i?(i%2?-1:1)*Math.min(.9,.45+i*.15):0;gn.connect(pn);out=pn}
+    out.connect(master);if(i){const wet=ac.createGain();wet.gain.value=.3+.15*i;out.connect(wet).connect(reverb)}
+    src.start(now+i*gap)});return gap}
 
 /* ================= screens ================= */
 const intro=document.getElementById('intro'),forest=document.getElementById('forest');
@@ -452,194 +359,41 @@ document.getElementById('enter').addEventListener('click',()=>{
   intro.setAttribute('aria-hidden','true');forest.setAttribute('aria-hidden','false');
   pitch=.12;pulse=.6;setTimeout(()=>document.getElementById('mic').focus({preventScroll:true}),900)});
 
-/* ================= shout: tap to start and stop, or hold ================= */
-const $=id=>document.getElementById(id),mic=$('mic'),status=$('status');
-const MAX=8,LOW=.78; // seconds per shout; playback rate of the disguised voice
-let stream,rec,chunks,analyser,meterId,recog,heard='',phase='idle',pressedAt=0,startAt=0,autoStop,voiceBuf=null;
-const session=t=>{try{if(navigator.audioSession)navigator.audioSession.type=t}catch(_){}};
-const after=['또 외쳐도 돼요.','대나무가 대신 흔들려 줬어요.','속이 좀 시원해졌어요?'];
-const say=t=>status.textContent=t;
-function idle(){phase='idle';micLevel=0;mic.style.setProperty('--lvl',0);mic.classList.remove('rec');mic.textContent='외치기';mic.disabled=false}
-async function start(){
-  phase='asking';stopEcho();initAudio();session('play-and-record');
-  try{if(ac.state!=='running')await ac.resume();
+/* ================= hold-to-shout ================= */
+const mic=document.getElementById('mic'),status=document.getElementById('status');
+let stream,rec,chunks,analyser,raf,recog,heard='',holding=false,startAt=0;
+const after=['숲이 다 받아 갔어요. 또 외쳐도 돼요.','대나무가 대신 흔들려 줬어요.','이제 숲만 알고 있어요.','속이 좀 시원해졌어요?'];
+const blocked=(denied)=>{status.textContent=denied?'마이크 사용이 허용되지 않았어요. 주소창 옆 자물쇠 아이콘에서 마이크를 허용하고 다시 눌러 주세요.':'이 브라우저에서는 마이크를 쓸 수 없어요. 크롬이나 사파리 최신 버전으로 열어 주세요.';if(!denied)mic.disabled=true};
+async function start(ev){ev.preventDefault();ev.stopPropagation();if(holding||mic.disabled)return;holding=true;
+  try{initAudio();if(ac.state==='suspended')await ac.resume();
     stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:false,autoGainControl:false}})}
-  catch(err){idle();session('playback');
-    say(err&&err.name==='NotFoundError'?'마이크를 찾지 못했어요. 마이크를 연결하고 다시 눌러 주세요.':'마이크 사용이 허용되지 않았어요. 브라우저 설정에서 마이크를 허용하고 다시 눌러 주세요.');return}
+  catch(err){holding=false;blocked(true);return}
+  if(!holding){stream.getTracks().forEach(t=>t.stop());return}
   chunks=[];rec=new MediaRecorder(stream);rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);rec.onstop=finish;rec.start();startAt=performance.now();
   const src=ac.createMediaStreamSource(stream);analyser=ac.createAnalyser();analyser.fftSize=512;src.connect(analyser);
   const arr=new Uint8Array(analyser.fftSize);
   (function meter(){analyser.getByteTimeDomainData(arr);let m=0;for(const v of arr)m=Math.max(m,Math.abs(v-128));
-    micLevel+=(Math.min(1,m/80)-micLevel)*.3;mic.style.setProperty('--lvl',micLevel);meterId=requestAnimationFrame(meter)})();
-  heard='';const SR=window.SpeechRecognition||window.webkitSpeechRecognition;recog=null;
-  if(SR){try{recog=new SR();recog.lang='ko-KR';recog.interimResults=true;
-    recog.onresult=e=>{heard=[...e.results].map(r=>r[0].transcript).join(' ').trim();if(!$('sheet').hidden&&!$('text').dataset.touched)$('text').value=heard.slice(0,80)};recog.start()}catch(_){recog=null}}
-  phase='rec';mic.classList.add('rec');mic.innerHTML='다<br>외쳤어요';say('지금 크게 외쳐요!');
-  autoStop=setTimeout(stop,MAX*1000)}
-function stop(){if(phase!=='rec')return;phase='busy';clearTimeout(autoStop);cancelAnimationFrame(meterId);
-  micLevel=0;mic.style.setProperty('--lvl',0);mic.classList.remove('rec');mic.textContent='외치기';mic.disabled=true;
+    const lvl=Math.min(1,m/80);micLevel+=(lvl-micLevel)*.3;mic.style.setProperty('--lvl',micLevel);raf=requestAnimationFrame(meter)})();
+  heard='';const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(SR){try{recog=new SR();recog.lang='ko-KR';recog.interimResults=true;recog.onresult=e=>{heard=[...e.results].map(r=>r[0].transcript).join(' ')};recog.start()}catch(_){recog=null}}
+  mic.classList.add('rec');mic.innerHTML='듣고<br>있어요';status.textContent='크게! 다 외쳤으면 손을 떼요.'}
+function stop(){if(!holding)return;holding=false;if(!rec)return;
+  cancelAnimationFrame(raf);micLevel=0;mic.style.setProperty('--lvl',0);mic.classList.remove('rec');mic.innerHTML='누른 채로<br>외치기';
   try{recog&&recog.stop()}catch(_){}
-  setTimeout(()=>{if(rec.state!=='inactive')rec.stop();stream.getTracks().forEach(t=>t.stop());session('playback')},150)}
-/* mono, silence trimmed from both ends, evened out in loudness; null when nothing was heard */
-function tidy(buf){const n=buf.length,sr=buf.sampleRate,m=new Float32Array(n);
-  for(let c=0;c<buf.numberOfChannels;c++){const d=buf.getChannelData(c);for(let i=0;i<n;i++)m[i]+=d[i]/buf.numberOfChannels}
-  let peak=0;for(const v of m)peak=Math.max(peak,Math.abs(v));if(peak<.015)return null;
-  const th=peak*.08,pad=Math.round(sr*.08);let a=0,b=n-1;while(a<n&&Math.abs(m[a])<th)a++;while(b>a&&Math.abs(m[b])<th)b--;
-  a=Math.max(0,a-pad);b=Math.min(n,b+pad*2);b=Math.min(b,a+Math.floor(sr*MAX));
-  const out=ac.createBuffer(1,b-a,sr),d=out.getChannelData(0),k=.92/peak,f=Math.min(Math.round(sr*.02),(b-a)>>1);
-  for(let i=0;i<b-a;i++)d[i]=m[a+i]*k*Math.min(1,i/f,(b-a-i)/f);return out}
-const words=()=>{const t=(heard||'').trim();return t?(/[!?.~]$/.test(t)?t:t+'!'):'아아아아!'};
-const decode=ab=>new Promise((ok,no)=>{const p=ac.decodeAudioData(ab,ok,no);if(p&&p.catch)p.catch(no)});
+  setTimeout(()=>{rec.state!=='inactive'&&rec.stop();stream.getTracks().forEach(t=>t.stop())},150)}
 async function finish(){
-  if(performance.now()-startAt<600){idle();say('너무 짧았어요. 누르고 크게 외쳐 주세요.');return}
-  try{voiceBuf=tidy(await decode(await new Blob(chunks,{type:rec.mimeType}).arrayBuffer()));chunks=null}
-  catch(err){idle();say('녹음을 읽지 못했어요. 한 번만 다시 외쳐 주세요.');return}
-  if(!voiceBuf){idle();say('소리가 들리지 않았어요. 조금 더 크게 외쳐 주세요.');return}
-  const {gap,total}=playEcho(voiceBuf);say('메아리가 숲을 지나가요');flyWords(words(),gap);
-  setTimeout(openSheet,total*1000)}
-mic.addEventListener('pointerdown',ev=>{ev.preventDefault();pressedAt=performance.now();
-  if(phase==='idle'){try{mic.setPointerCapture(ev.pointerId)}catch(_){}start()}else if(phase==='rec')stop()});
-/* released after a real hold: stop. A quick tap keeps listening until the next tap. */
-['pointerup','pointercancel'].forEach(n=>mic.addEventListener(n,()=>{if(phase==='rec'&&startAt-pressedAt<500&&performance.now()-startAt>600&&performance.now()-pressedAt>700)stop()}));
-mic.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();phase==='idle'?start():stop()}});
+  if(performance.now()-startAt<450){status.textContent='너무 짧았어요. 꾹 누른 채로 외쳐요.';return}
+  try{const buf=await ac.decodeAudioData(await new Blob(chunks).arrayBuffer());chunks=null;
+    const gap=playEcho(buf);status.textContent='메아리가 숲을 지나가요…';
+    setTimeout(()=>{const text=(heard||'').trim();flyWords(text?(/[!?.~]$/.test(text)?text:text+'!'):'아아아아!',gap)},350);
+    setTimeout(()=>status.textContent=after[Math.floor(Math.random()*after.length)],gap*4000+1800)}
+  catch(err){status.textContent='녹음을 읽지 못했어요. 한 번만 다시 외쳐요.'}}
+mic.addEventListener('pointerdown',start);
+['pointerup','pointercancel','pointerleave'].forEach(n=>mic.addEventListener(n,stop));
+mic.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat)start(e)});
+mic.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter')stop()});
 mic.addEventListener('contextmenu',e=>e.preventDefault());
-if(!navigator.mediaDevices||!window.MediaRecorder){mic.disabled=true;say('이 브라우저에서는 마이크를 쓸 수 없어요. 크롬이나 사파리로 열어 주세요.')}
-
-/* ================= shared forest (Supabase) ================= */
-const API='https://neoisnzhuilcfqrgnewy.supabase.co/rest/v1/rpc/',KEY='sb_publishable_4m1qpPaiR2k_yotXySvWiw_8jH5xh4V';
-const store={get(k){try{return localStorage.getItem(k)}catch(_){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(_){}}};
-let dev=store.get('bam_dev');
-if(!dev){dev=[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('');store.set('bam_dev',dev)}
-const adminKey=(location.hash.match(/k=([0-9a-f]+)/)||[])[1]||null;
-async function rpc(fn,args){const res=await fetch(API+fn,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY},body:JSON.stringify(args)});
-  const t=await res.text(),j=t?JSON.parse(t):null;if(!res.ok)throw new Error(j&&j.message||'network');return j}
-/* 16 kHz mono mu-law: small, and every browser can play it back because we decode it ourselves */
-async function packVoice(buf,rate){const SR=16000,n=Math.ceil(buf.duration/rate*SR),oc=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,n,SR);
-  const s=oc.createBufferSource();s.buffer=buf;s.playbackRate.value=rate;s.connect(oc.destination);s.start();
-  const d=(await oc.startRendering()).getChannelData(0),u=new Uint8Array(n);
-  for(let i=0;i<n;i++){const x=Math.max(-1,Math.min(1,d[i]));u[i]=Math.round((Math.sign(x)*Math.log(1+255*Math.abs(x))/Math.log(256)+1)*127.5)}
-  let str='';for(let i=0;i<n;i+=8192)str+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(str)}
-function unpackVoice(b64){const str=atob(b64),n=str.length,b=ac.createBuffer(1,n,16000),d=b.getChannelData(0);
-  for(let i=0;i<n;i++){const y=str.charCodeAt(i)/127.5-1;d[i]=Math.sign(y)*(Math.pow(256,Math.abs(y))-1)/255}return b}
-
-/* ================= sheet: post it, film it, or let it go ================= */
-const sheet=$('sheet'),text=$('text'),note=$('note');
-let voice='low';
-const NOTE={low:'목소리를 낮게 바꿔 올려요. 말투로는 알아볼 수도 있어요.',raw:'내 목소리가 그대로 들려요. 아는 사람은 알아볼 수 있어요.',none:'목소리 없이 글만 올려요.'};
-function info(t,err){note.textContent=t;note.classList.toggle('err',!!err)}
-function setVoice(v,preview){voice=v;for(const b of $('seg').children)b.setAttribute('aria-pressed',b.dataset.v===v);
-  info(NOTE[v]+' 숲에 올리면 누구나 볼 수 있으니 실명과 전화번호는 빼 주세요.');
-  if(preview){if(v==='none')stopEcho();else playEcho(voiceBuf,v==='low'?LOW:1)}}
-$('seg').addEventListener('click',e=>{const v=e.target.dataset.v;if(v)setVoice(v,true)});
-text.addEventListener('input',()=>text.dataset.touched='1');
-function openSheet(){idle();mic.disabled=true;delete text.dataset.touched;text.value=(heard||'').slice(0,80);setVoice(voice);forest.setAttribute('aria-hidden','true');sheet.hidden=false}
-function closeSheet(){sheet.hidden=true;stopEcho();voiceBuf=null;text.value='';toForest(after[Math.floor(Math.random()*after.length)])}
-function toForest(t){forest.setAttribute('aria-hidden','false');if(navigator.mediaDevices&&window.MediaRecorder)mic.disabled=false;if(t)say(t)}
-$('again').onclick=closeSheet;
-const ERR={too_fast:'조금 천천히 올려 주세요. 잠시 뒤에 다시 올릴 수 있어요.',personal_info:'전화번호나 링크, 계정은 올릴 수 없어요. 빼고 다시 올려 주세요.',bad_text:'외친 말을 글로 적어 주세요.'};
-const errText=e=>ERR[e.message]||'숲에 닿지 못했어요. 인터넷을 확인하고 다시 눌러 주세요.';
-const HURT=/죽고\s*싶|죽을래|자살|자해|살기\s*싫/;
-$('post').onclick=async()=>{const body=text.value.trim();if(!body){info(ERR.bad_text,true);text.focus();return}
-  const b=$('post');b.disabled=true;b.textContent='올리는 중';stopEcho();
-  try{await rpc('bam_post',{p_dev:dev,p_body:body,p_voice:voice==='none'?null:await packVoice(voiceBuf,voice==='low'?LOW:1)});
-    sheet.hidden=true;voiceBuf=null;await openReels(HURT.test(body))}
-  catch(e){info(errText(e),true)}
-  b.disabled=false;b.textContent='숲에 올리기'};
-
-/* ================= echo as a video ================= */
-let clip=null;
-$('mkvideo').onclick=async()=>{const body=text.value.trim()||'아아아아!';
-  const vc=document.createElement('canvas');
-  if(!vc.captureStream){info('이 브라우저에서는 영상을 만들 수 없어요. 크롬이나 사파리 최신 버전으로 열어 주세요.',true);return}
-  stopEcho();vc.width=720;vc.height=1280;const g=vc.getContext('2d');
-  const F=s=>s+' "Pretendard Variable","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
-  try{await Promise.race([Promise.all([document.fonts.load(F('800 60px'),body+'대나무숲'),document.fonts.load(F('500 26px'),'임금님 귀는 당나귀')]),new Promise(r=>setTimeout(r,800))])}catch(_){}
-  g.font=F('800 60px');const lines=wrapText(g,body,620);
-  film=()=>{const W=canvas.width,H=canvas.height,k=Math.max(720/W,1280/H),w=720/k,h=1280/k;
-    g.drawImage(canvas,(W-w)/2,(H-h)/2,w,h,0,0,720,1280);
-    const s=g.createLinearGradient(0,720,0,1280);s.addColorStop(0,'rgba(10,22,12,0)');s.addColorStop(1,'rgba(10,22,12,.78)');g.fillStyle=s;g.fillRect(0,720,720,560);
-    g.fillStyle='#f4f8ef';g.textBaseline='alphabetic';g.font=F('800 60px');lines.forEach((l,i)=>g.fillText(l,48,1130-(lines.length-1-i)*76));
-    g.font=F('500 26px');g.fillStyle='rgba(244,248,239,.85)';g.fillText('대나무숲, 임금님 귀는 당나귀 귀',48,1206)};
-  sheet.hidden=true;$('making').hidden=false;
-  await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
-  const ad=ac.createMediaStreamDestination();master.connect(ad);
-  const vs=vc.captureStream(30);vs.addTrack(ad.stream.getAudioTracks()[0]);
-  const type=['video/mp4;codecs=avc1.42E01F,mp4a.40.2','video/mp4;codecs=avc1.64001F,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm'].find(t=>MediaRecorder.isTypeSupported(t));
-  let vr;const parts=[];
-  const cleanup=()=>{film=null;master.disconnect(ad);vs.getTracks().forEach(t=>t.stop());$('making').hidden=true};
-  try{vr=new MediaRecorder(vs,{mimeType:type,videoBitsPerSecond:4e6,audioBitsPerSecond:128e3})}
-  catch(e){cleanup();sheet.hidden=false;info('이 브라우저에서는 영상을 만들 수 없어요.',true);return}
-  vr.ondataavailable=e=>e.data.size&&parts.push(e.data);
-  const back=t=>{sheet.hidden=false;info(t,true)};
-  let lost=false;const away=()=>{if(document.hidden){lost=true;if(vr.state!=='inactive')vr.stop()}};
-  document.addEventListener('visibilitychange',away);
-  vr.onstop=()=>{document.removeEventListener('visibilitychange',away);cleanup();stopEcho();
-    const mp4=/mp4/.test(vr.mimeType||type),blob=new Blob(parts,{type:mp4?'video/mp4':'video/webm'});
-    if(lost||!blob.size){back('영상을 끝까지 담지 못했어요. 화면을 켜 둔 채로 다시 눌러 주세요.');return}
-    if(clip)URL.revokeObjectURL(clip.url);
-    clip={file:new File([blob],'bamboo-echo.'+(mp4?'mp4':'webm'),{type:blob.type}),url:URL.createObjectURL(blob)};
-    $('video').src=clip.url;$('share').hidden=!(navigator.canShare&&navigator.canShare({files:[clip.file]}));$('vsheet').hidden=false};
-  vr.start(1000);
-  const {gap,total}=playEcho(voice==='none'?null:voiceBuf,voice==='low'?LOW:1);flyWords(/[!?.~]$/.test(body)?body:body+'!',gap);
-  setTimeout(()=>{if(vr.state!=='inactive')vr.stop()},Math.max(total,gap*2+4.4)*1000)};
-$('share').onclick=async()=>{try{await navigator.share({files:[clip.file],title:'대나무숲'})}catch(e){if(e.name!=='AbortError')$('save').click()}};
-$('save').onclick=()=>{const a=document.createElement('a');a.href=clip.url;a.download=clip.file.name;document.body.append(a);a.click();a.remove()};
-$('vclose').onclick=()=>{$('video').pause();$('vsheet').hidden=true;sheet.hidden=false};
-
-/* ================= reels: other people's shouts, one per screen ================= */
-const reels=$('reels'),EMO=[['like','👍','좋아요'],['sad','😢','슬픔'],['angry','😡','화나요'],['laugh','😂','웃겨요'],['hug','🤗','토닥']];
-const el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n};
-const voices=new Map();let list=[],more=true,loading=false,current=null,feedRun=0,endCard;
-const getVoice=p=>{if(!p.has_voice)return Promise.resolve(null);
-  if(!voices.has(p.id))voices.set(p.id,rpc('bam_voice',{p_id:p.id}).then(b=>b?unpackVoice(b):null).catch(()=>{voices.delete(p.id);return null}));
-  return voices.get(p.id)};
-function ago(iso){const s=(Date.now()-new Date(iso))/1000;return s<60?'방금':s<3600?Math.floor(s/60)+'분 전':s<86400?Math.floor(s/3600)+'시간 전':Math.floor(s/86400)+'일 전'}
-function card(p){const c=el('article','reel');c.post=p;
-  const sayEl=el('p','say'+(p.body.length>24?' long':''),p.body);c.append(sayEl);
-  const rail=el('div','rail');
-  const paint=()=>{for(const b of rail.children){const k=b.dataset.k,n=p.counts[k]||0;b.setAttribute('aria-pressed',p.my.includes(k));b.lastChild.textContent=n||b.dataset.n}};
-  for(const [k,e,n] of EMO){const b=el('button');b.type='button';b.dataset.k=k;b.dataset.n=n;b.setAttribute('aria-label',n);b.append(el('b','',e),el('span','',n));
-    b.onclick=async()=>{const on=!p.my.includes(k),was={my:p.my,counts:p.counts};
-      p.my=on?[...p.my,k]:p.my.filter(x=>x!==k);p.counts={...p.counts,[k]:Math.max(0,(p.counts[k]||0)+(on?1:-1))};paint();if(on)pulse+=.35;
-      try{p.counts=await rpc('bam_react',{p_dev:dev,p_id:p.id,p_emoji:k,p_on:on})}catch(_){Object.assign(p,was)}paint()};
-    rail.append(b)}
-  paint();c.append(rail);
-  const meta=el('div','meta');meta.append(el('span','',(p.mine?'내 외침':'익명의 외침')+' '+ago(p.created_at)));
-  const re=el('button','link',p.has_voice?'다시 듣기':'다시 보기');re.type='button';re.onclick=()=>play(c);meta.append(re);
-  const act=el('button','link',p.mine||adminKey?'지우기':'신고');act.type='button';let sure=false;
-  act.onclick=async()=>{if(!sure){sure=true;act.textContent=p.mine||adminKey?'정말 지울까요?':'정말 신고할까요?';setTimeout(()=>{sure=false;if(!act.disabled)act.textContent=p.mine||adminKey?'지우기':'신고'},4000);return}
-    act.disabled=true;
-    try{await rpc(p.mine||adminKey?'bam_delete':'bam_report',p.mine||adminKey?{p_dev:dev,p_id:p.id,p_key:adminKey}:{p_dev:dev,p_id:p.id});
-      if(current===c){stopEcho();current=null}seen.unobserve(c);list=list.filter(x=>x!==p);c.remove();if(!list.length)endText(true)}
-    catch(_){act.disabled=false;act.textContent='다시 눌러 주세요'}};
-  meta.append(act);c.append(meta);seen.observe(c);return c}
-async function play(c){const p=c.post,run=++feedRun;stopEcho();const buf=await getVoice(p);
-  if(run!==feedRun||current!==c||reels.hidden)return;
-  const {gap}=playEcho(buf);flyWords(p.body,gap,true);const t=c.querySelector('.say');
-  [1,.6,.35].forEach((k,i)=>setTimeout(()=>{if(run!==feedRun||current!==c)return;t.style.setProperty('--p',k);t.classList.remove('boom');void t.offsetWidth;t.classList.add('boom')},i*gap*1000+50))}
-const seen=new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting||current===e.target)continue;
-  const c=e.target;current=c;if(!c.post){feedRun++;stopEcho();if(more&&list.length)load();continue}
-  const i=list.indexOf(c.post);reelYaw=Math.sin(i*1.9)*.55;pulse+=.4;play(c);
-  if(list[i+1])getVoice(list[i+1]);if(i>=list.length-4)load()}},{root:reels,threshold:.6});
-function endText(empty){endCard.querySelector('.big').textContent=empty?'아직 숲이 조용해요':'여기까지 다 들었어요';
-  endCard.querySelector('.sub').textContent=empty?'첫 외침을 남겨 보세요.':'새 외침이 쌓이면 다시 들려드릴게요.'}
-async function load(){if(loading||!more)return;loading=true;const L=list[list.length-1];
-  try{const got=await rpc('bam_feed',{p_dev:dev,p_before:L?L.created_at:null,p_before_id:L?L.id:null});
-    more=got.length===10;for(const p of got){list.push(p);endCard.before(card(p))}endText(!list.length)}
-  catch(e){if(!list.length){endCard.querySelector('.big').textContent='숲에 닿지 못했어요';endCard.querySelector('.sub').textContent='인터넷을 확인하고 다시 들어와 주세요.'}}
-  loading=false}
-async function openReels(care){initAudio();if(ac.state!=='running')ac.resume();session('playback');
-  forest.setAttribute('aria-hidden','true');seen.disconnect();reels.textContent='';list=[];more=true;current=null;
-  endCard=el('section','reel end');const box=el('div');box.style.cssText='display:grid;gap:12px;justify-items:center';
-  box.append(el('p','big','숲의 소리를 모으고 있어요'),el('p','sub',''));
-  const help=el('p','note','마음이 많이 힘들 땐 혼자 두지 마세요. 자살예방상담전화 ');const a=el('a','','109');a.href='tel:109';help.append(a,'번은 24시간 열려 있어요.');box.append(help);
-  endCard.append(box);reels.append(endCard);seen.observe(endCard);reels.hidden=false;$('bar').hidden=false;
-  await load();reels.scrollTop=0;reels.focus({preventScroll:true});
-  if(care&&list.length){const h=help.cloneNode(true);h.style.cssText='position:absolute;left:24px;right:80px;top:calc(28px + env(safe-area-inset-top,0px))';reels.firstChild.append(h)}}
-function closeReels(){feedRun++;stopEcho();current=null;reels.hidden=true;$('bar').hidden=true;reelYaw=0;toForest('준비되면 누르고 외쳐요.')}
-$('listen').onclick=()=>{if(phase==='idle')openReels()};
-$('shoutToo').onclick=closeReels;
-addEventListener('keydown',e=>{if(reels.hidden||(e.key!=='ArrowDown'&&e.key!=='ArrowUp'))return;e.preventDefault();reels.scrollBy({top:(e.key==='ArrowDown'?1:-1)*reels.clientHeight,behavior:'smooth'})});
+if(!navigator.mediaDevices||!window.MediaRecorder)blocked(false);
 })();
 </script>
 </body>

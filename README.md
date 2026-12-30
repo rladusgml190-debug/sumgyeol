@@ -9,7 +9,7 @@
 
 https://rladusgml190-debug.github.io/sumgyeol/
 
-## 대나무숲 (bamboo/)
+## 대나무숲 새 버전 (bamboo/preview/, 시험 중)
 
 외치면 메아리가 세 번 돌아오고, 외친 말을 익명으로 숲에 올리거나 영상으로 공유해요.
 
