@@ -606,6 +606,15 @@ document.body.classList.add('at-intro');
   $('sound').addEventListener('click', () => setSound(!soundOn));
   $('introSound').addEventListener('click', () => setSound(!(soundOn && ac)));
   document.addEventListener('visibilitychange', () => { if (!document.hidden && ac) ac.resume && ac.resume(); });
+  // 아이폰은 앱을 잠깐 나갔다 오거나 전화·알림이 오면 소리가 멈춘 채로 남아요.
+  // 손가락이 닿는 순간(사용자 동작) 다시 깨워야 확실히 살아나요.
+  function wakeAudio() {
+    if (!soundOn) return;
+    if (!ac) { startSound(); startCalm(); syncSoundUI(); return; }
+    if (ac.state !== 'running') { try { ac.resume(); } catch (e) {} }
+    if (silentEl && silentEl.paused) silentEl.play().catch(() => {});
+  }
+  document.addEventListener('touchend', wakeAudio, { passive: true });
 
   /* ---------- 상태 ---------- */
   let hadInk = false, inkTotal = 0, prevOut = false, aliveStart = 0, lastMoveT = 0;
@@ -881,6 +890,7 @@ document.body.classList.add('at-intro');
   cv.addEventListener('pointerdown', e => {
     if (!['write', 'breathe', 'end'].includes(mode) || e.clientY < curEdge() + 14) return;
     try { cv.setPointerCapture(e.pointerId); } catch (err) {}
+    wakeAudio();
     drawing = { pts: [{ x: e.clientX, y: e.clientY, a: 1 }] }; strokes.push(drawing); lastInput = t; aliveStart++; scratch(0, true);
   });
   cv.addEventListener('pointermove', e => {
