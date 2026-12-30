@@ -1,5 +1,5 @@
 // 숨결 ↔ 토스 앱 연결. 웹 숨결(index.html)은 window.sgToss가 있으면 토스 안에서 도는 걸로 알아요.
-import { appLogin, User, requestNotificationAgreement, getTossShareLink, share, getOperationalEnvironment } from '@apps-in-toss/web-framework';
+import { appLogin, User, requestNotificationAgreement, Share, File as TossFile, getOperationalEnvironment } from '@apps-in-toss/web-framework';
 
 window.__SG_TOSS = true;
 window.sgToss = {
@@ -16,7 +16,19 @@ window.sgToss = {
   async notifyAgree() {
     try { return await requestNotificationAgreement(); } catch (e) { return null; }
   },
+  // 내 바다 사진을 사진첩에 저장해요 (data:image/png;base64,...)
+  async savePhoto(dataUrl) {
+    try {
+      if (TossFile.saveBase64.isSupported && !TossFile.saveBase64.isSupported()) return false;
+      await TossFile.saveBase64({ data: dataUrl.split(',')[1], fileName: 'sumgyeol-sea.png', mimeType: 'image/png' });
+      return true;
+    } catch (e) { return false; }
+  },
   async share(text) {
-    try { const link = await getTossShareLink('intoss://sumgyeol-sea'); await share({ message: text + '\n' + link }); } catch (e) {}
+    try {
+      let link = '';
+      try { link = await Share.createLink({ path: 'intoss://sumgyeol-sea', ogImageUrl: 'https://rladusgml190-debug.github.io/sumgyeol/og.png' }); } catch (e) {}
+      await Share.sendMessage({ message: link ? text + '\n' + link : text });
+    } catch (e) {}
   },
 };

@@ -300,6 +300,7 @@ details.why ul { margin: 10px 0 0; padding-left: 18px; display: grid; gap: 6px; 
       <button class="chip solid" id="start" hidden>숨 고르기 시작</button>
       <button class="chip" id="stop" hidden>여기까지 할게요</button>
       <button class="chip solid" id="again" hidden>한 번 더 숨 고르기</button>
+      <button class="chip" id="shareSea" hidden>📷 내 바다 사진 보내기</button>
       <button class="chip" id="endBell" hidden>🔔 매일 숨 고를 시간 알려 줘요</button>
     </div>
   </section>
@@ -615,6 +616,7 @@ document.body.classList.add('at-intro');
   let lastCue = '', lastCount = '';
   function say(c, n) { if (c !== lastCue) { cueEl.textContent = c; lastCue = c; } n = String(n); if (n !== lastCount) { countEl.textContent = n; lastCount = n; } }
   const fmt = s => { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+  let shotReq = false, seaShot = null;
   const hasInk = () => strokes.some(s => s.pts.some(q => q.a > 0.02)) || words.some(w => w.a > 0.02);
 
   document.querySelectorAll('.mode').forEach(b => b.addEventListener('click', () => {
@@ -751,7 +753,7 @@ document.body.classList.add('at-intro');
     $('waves').hidden = false;
   }
   function toWrite() {
-    $('waves').hidden = true; $('unlock').hidden = true;
+    $('waves').hidden = true; $('unlock').hidden = true; $('shareSea').hidden = true;
     strokes.length = 0; words.length = 0; hadInk = false; moodBefore = 0; moodAfter = 0;
     showMood('지금 마음의 파도는 어때요?');
     timeEl.hidden = true; barEl.style.width = '0%';
@@ -760,6 +762,7 @@ document.body.classList.add('at-intro');
   }
   function beginBreathing() {
     sbLog('start');
+    seaShot = null; if (hasInk()) shotReq = true;
     stopCalm();
     $('start').hidden = true; $('stop').hidden = false; moodEl.hidden = true;
     timeEl.textContent = fmt(TOTAL) + ' 남았어요';
@@ -776,6 +779,7 @@ document.body.classList.add('at-intro');
     if (wasUnlocked) drawWaves();
     showMood('지금 마음의 파도는 어때요?');
     setMode('end');
+    $('shareSea').hidden = !seaShot;
   }
   $('obOk').addEventListener('click', () => { $('onboard').hidden = true; try { localStorage.setItem('beach-onboarded', '1'); } catch (e) {} });
   $('start').addEventListener('click', beginBreathing);
@@ -1320,6 +1324,62 @@ void main(){
   }
   try { G = initGL(); } catch (e) { G = null; }
 
+  /* ---------- 내 바다 사진: 파도가 지우기 직전 모래 글씨를 이 폰 안에서만 사진으로 만들어요(서버에 올리지 않아요) ---------- */
+  function takeShot() {
+    try {
+      const src = G ? G.c : cv, c = document.createElement('canvas');
+      c.width = src.width; c.height = src.height;
+      c.getContext('2d').drawImage(src, 0, 0);
+      // 글씨가 있는 자리(화면 좌표)를 기억해서 사진에서 잘리지 않게 해요
+      let t0 = H, b0 = 0;
+      strokes.forEach(st => st.pts.forEach(q => { if (q.a > 0.02) { t0 = Math.min(t0, q.y); b0 = Math.max(b0, q.y); } }));
+      words.forEach(w => { if (w.a > 0.02) { t0 = Math.min(t0, w.y - 30); b0 = Math.max(b0, w.y + 10); } });
+      seaShot = { c, horizon: geo().horizon, inkTop: t0 < b0 ? t0 : H * 0.6, inkBot: t0 < b0 ? b0 : H * 0.8, W, H };
+    } catch (e) { seaShot = null; }
+  }
+  function seaCard() {
+    const Wc = 1080, Hc = 1350, band = 250, c = document.createElement('canvas');
+    c.width = Wc; c.height = Hc; const x = c.getContext('2d');
+    const im = seaShot.c, ah = Hc - band, S = seaShot;
+    // 화면 폭 전체를 쓰고, 세로는 글씨가 다 들어오게 잘라요. 여유가 있으면 수평선까지 보이게.
+    const k = im.width / S.W, winH = Math.min(S.H, S.W * ah / Wc);
+    let top = Math.max(S.inkBot + 36 - winH, Math.min(S.horizon - 24, S.inkTop - 24));
+    top = Math.max(0, Math.min(S.H - winH, top));
+    x.drawImage(im, 0, top * k, S.W * k, winH * k, 0, 0, Wc, ah);
+    const night = document.body.classList.contains('night');
+    x.fillStyle = night ? '#1c2638' : '#fbf6ee'; x.fillRect(0, ah, Wc, band);
+    x.fillStyle = night ? '#eef3f1' : '#34474a'; x.textAlign = 'center';
+    x.font = '700 54px -apple-system, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif'; x.fillText('파도에 근심을 보냈어요', Wc / 2, ah + 100);
+    x.fillStyle = night ? '#b8c6c8' : '#5d6f70';
+    x.font = '34px -apple-system, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif';
+    x.fillText(window.__SG_TOSS ? '숨결 · 토스에서 “숨결” 검색' : '숨결 · 1분 숨 고르는 바닷가', Wc / 2, ah + 168);
+    return c;
+  }
+  $('shareSea').addEventListener('click', async () => {
+    if (!seaShot) return;
+    const btn = $('shareSea'); btn.disabled = true;
+    const card = seaCard(), msg = '오늘의 근심은 숨결 바다에 보냈어요 🌊';
+    const url = 'https://rladusgml190-debug.github.io/sumgyeol/';
+    sbLog('share');
+    try {
+      if (window.sgToss && window.sgToss.savePhoto) {
+        const ok = await window.sgToss.savePhoto(card.toDataURL('image/png'));
+        if (ok) say('사진첩에 저장했어요', '저장한 사진을 친구에게 보내 보세요');
+        await window.sgToss.share(msg);
+      } else {
+        const blob = await new Promise(r => card.toBlob(r, 'image/png'));
+        const file = new File([blob], 'sumgyeol-sea.png', { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({ files: [file], text: msg + '\n' + url });
+        } else {
+          const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'sumgyeol-sea.png';
+          document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+          say('사진을 저장했어요', '친구에게 보내 보세요');
+        }
+      }
+    } catch (e) {} finally { btn.disabled = false; }
+  });
+
   window.addEventListener('resize', () => { resize(); glResize(); });
   resize(); glResize();
   let last = performance.now();
@@ -1327,6 +1387,7 @@ void main(){
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
     t += dt; modeT += dt;
     update(dt); if (G) renderGL(); else draw();
+    if (shotReq) { shotReq = false; takeShot(); }
     requestAnimationFrame(loop);
   }
   requestAnimationFrame(loop);
