@@ -132,3 +132,13 @@ end $$;
 revoke execute on function public.bam_hash(text), public.bam_ip(), public.bam_dev(text), public.bam_limit(text,text,int,interval) from public, anon, authenticated;
 revoke execute on function public.bam_post(text,text,text), public.bam_feed(text,timestamptz,uuid), public.bam_voice(uuid), public.bam_react(text,uuid,text,boolean), public.bam_report(text,uuid), public.bam_delete(text,uuid,text) from public;
 grant execute on function public.bam_post(text,text,text), public.bam_feed(text,timestamptz,uuid), public.bam_voice(uuid), public.bam_react(text,uuid,text,boolean), public.bam_report(text,uuid), public.bam_delete(text,uuid,text) to anon, authenticated;
+
+-- 글로 바꾸기(bam-stt 함수)만 쓰는 문지기: 기기·주소별, 하루 전체 횟수를 막아 요금이 튀지 않게 해요.
+create function public.bam_stt_gate(p_dev text, p_ip text) returns void language plpgsql security definer set search_path = '' as $$
+begin
+  perform public.bam_limit(public.bam_dev(p_dev), 'stt', 15, interval '10 minutes');
+  perform public.bam_limit(public.bam_hash('ip:' || coalesce(p_ip, 'none')), 'stt_ip', 40, interval '10 minutes');
+  perform public.bam_limit('all', 'stt_day', 1000, interval '1 day');
+end $$;
+revoke execute on function public.bam_stt_gate(text,text) from public, anon, authenticated;
+grant execute on function public.bam_stt_gate(text,text) to service_role;

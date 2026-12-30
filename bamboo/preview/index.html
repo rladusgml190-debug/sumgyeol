@@ -18,12 +18,12 @@
 *{box-sizing:border-box}
 :root{
   --mist:#b9cdb8; --ink:#f4f8ef; --ink-soft:rgba(244,248,239,.82); --shade:rgba(14,28,16,.55);
-  --hot:#e0623f; --glass:rgba(18,34,20,.32); --glass-line:rgba(244,248,239,.35);
+  --hot:#d65531; --paper:#f2efe4; --deep:#14261a; --glass:rgba(18,34,20,.32); --glass-line:rgba(244,248,239,.35);
   --f-display:"Pretendard Variable","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   --f-body:"Pretendard Variable","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   color-scheme:light;
 }
-html,body{height:100%;margin:0}
+html,body{height:100%;margin:0;word-break:keep-all;overflow-wrap:break-word}
 body{background:var(--mist);color:var(--ink);font-family:var(--f-body);overflow:hidden;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 #scene{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
@@ -42,37 +42,44 @@ h1{font-family:var(--f-display);font-weight:800;font-size:clamp(56px,17vw,108px)
   background:var(--ink);border:0;border-radius:999px;padding:14px 26px;cursor:pointer;box-shadow:0 8px 30px rgba(10,24,12,.3)}
 .enter:focus-visible,.mic:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
 /* screen 2 */
-#forest{justify-content:space-between;align-items:center;pointer-events:none}
-.tag{align-self:flex-start;font-family:var(--f-display);font-size:15px;color:var(--ink-soft);text-shadow:0 1px 10px var(--shade)}
-.dock{display:flex;flex-direction:column;align-items:center;gap:14px;pointer-events:auto}
-.status{margin:0;min-height:1.5em;font-size:15px;text-align:center;max-width:22em;line-height:1.5;text-shadow:0 1px 12px var(--shade);text-wrap:balance}
-.mic{position:relative;width:104px;height:104px;border-radius:50%;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;
-  font-family:var(--f-display);font-weight:700;font-size:15px;line-height:1.3;color:var(--ink);
-  background:var(--glass);border:1.5px solid var(--glass-line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-  box-shadow:0 0 0 calc(var(--lvl,0)*40px) rgba(224,98,63,.28),0 10px 34px rgba(8,20,10,.35);transition:box-shadow .08s,background .25s,transform .2s}
-.mic.rec{background:rgba(224,98,63,.75);border-color:transparent;transform:scale(1.06)}
+#forest{justify-content:flex-end;align-items:stretch;pointer-events:none;padding:0;background:linear-gradient(180deg,rgba(12,24,15,0) 45%,rgba(12,24,15,.72) 78%,rgba(12,24,15,.9))}
+.dock{pointer-events:auto;width:100%;max-width:560px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:14px;padding:0 0 calc(92px + env(safe-area-inset-bottom,0px))}
+.status{margin:0;padding:0 24px;min-height:2.9em;white-space:pre-line;font-size:18px;display:grid;align-content:end;font-weight:600;text-align:center;line-height:1.45;letter-spacing:-.01em;text-shadow:0 1px 10px rgba(8,20,10,.6);text-wrap:balance}
+.voices{align-self:stretch;display:grid;grid-template-columns:repeat(6,1fr);gap:6px;padding:0 14px}
+.voices button{min-width:0;min-height:72px;border:0;border-radius:14px;background:rgba(242,239,228,.14);color:var(--ink);font-size:13px;letter-spacing:-.03em;font-weight:600;padding:8px 0;cursor:pointer;touch-action:manipulation}
+.voices b{display:block;font-size:26px;line-height:1.25;font-weight:400}
+.voices button[aria-pressed="true"]{background:var(--paper);color:var(--deep)}
+.mic{position:relative;width:96px;height:96px;border:0;border-radius:50%;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;color:#fff;background:var(--hot);
+  display:grid;place-items:center;box-shadow:0 0 0 calc(var(--lvl,0)*34px) rgba(214,85,49,.32),0 6px 18px rgba(8,20,10,.4);transition:box-shadow .08s,transform .15s}
+.mic:active{transform:scale(.95)}
+.mic svg{width:40px;height:40px}
+.mic .sq{display:none;width:30px;height:30px;border-radius:7px;background:#fff}
+.mic.rec svg{display:none}.mic.rec .sq{display:block}
 .mic:disabled{opacity:.45;cursor:default}
+.dock.rec .voices{visibility:hidden}
+.count{font-variant-numeric:tabular-nums}
 .fail{position:fixed;inset:0;z-index:3;display:grid;place-items:center;padding:24px;text-align:center;background:var(--mist);color:#1d3320;font-size:16px}
 @media (prefers-reduced-motion: reduce){.screen{transition:none}}
 
 button,textarea{font-family:inherit}
-.pill{font-weight:600;font-size:15px;color:var(--ink);background:var(--glass);border:1.5px solid var(--glass-line);border-radius:999px;padding:12px 20px;min-height:46px;cursor:pointer;
-  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.pill.solid{background:var(--ink);color:#16301a;border-color:transparent;font-weight:700}
+.pill{font-weight:600;font-size:16px;letter-spacing:-.01em;color:var(--ink);background:rgba(242,239,228,.14);border:0;border-radius:14px;padding:14px 16px;min-height:52px;cursor:pointer}
+.pill.solid{background:var(--hot);color:#fff;font-weight:700}
 .pill:disabled{opacity:.5;cursor:default}
-.pill:focus-visible,.rail button:focus-visible,.seg button:focus-visible,.link:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.pill:focus-visible,.rail button:focus-visible,.voices button:focus-visible,.tabs button:focus-visible,.link:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .link{background:none;border:0;color:var(--ink-soft);font-size:14px;padding:12px 8px;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 /* sheet after a shout, and the video preview */
-.sheet{position:fixed;left:0;right:0;bottom:0;z-index:5;margin:0 auto;max-width:520px;background:rgba(16,31,19,.9);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
-  border-radius:24px 24px 0 0;padding:22px 20px calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:14px;max-height:94dvh;overflow:auto;animation:up .35s ease}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:5;margin:0 auto;max-width:520px;background:var(--deep);
+  border-radius:20px 20px 0 0;padding:20px 20px calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:14px;max-height:94dvh;overflow:auto;animation:up .35s ease}
 @keyframes up{from{transform:translateY(40px);opacity:0}}
 .sheet h2{margin:0;font-size:20px;font-weight:700;letter-spacing:-.02em}
 .sheet textarea{width:100%;resize:none;border:1.5px solid var(--glass-line);border-radius:14px;background:rgba(244,248,239,.08);color:var(--ink);font-size:20px;font-weight:600;line-height:1.4;padding:12px 14px}
 .sheet textarea::placeholder{color:rgba(244,248,239,.6);font-weight:400}
 .sheet textarea:focus{outline:2px solid var(--ink)}
-.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:rgba(244,248,239,.1);border-radius:14px;padding:4px}
-.seg button{border:0;background:none;color:var(--ink-soft);font-size:14px;font-weight:600;min-height:44px;border-radius:11px;cursor:pointer}
-.seg button[aria-pressed="true"]{background:var(--ink);color:#16301a}
+.sheet .voices{margin:0 -6px;padding:0}
+.head{display:flex;justify-content:space-between;align-items:center}
+.head .link{margin:-8px -8px -8px 0;font-size:15px}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;font-size:16px;font-weight:600;cursor:pointer}
+.check input{width:24px;height:24px;margin:0;accent-color:var(--hot)}
 .note{margin:0;font-size:13px;line-height:1.55;color:var(--ink-soft)}
 .note.err{color:#ffc2ae}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -88,22 +95,24 @@ button,textarea{font-family:inherit}
 .reel .say.boom{animation:boom .55s ease-out}
 @keyframes boom{0%{transform:scale(1)}25%{transform:scale(calc(1 + .12*var(--p,1))) rotate(calc(-1.2deg*var(--p,1)))}60%{transform:scale(calc(1 + .04*var(--p,1))) rotate(calc(.8deg*var(--p,1)))}}
 .rail{position:absolute;right:10px;bottom:calc(96px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:8px}
-.rail button{width:54px;min-height:56px;border:1.5px solid transparent;border-radius:18px;background:var(--glass);color:var(--ink);font-size:12px;font-weight:600;line-height:1.2;padding:5px 0;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.rail button{width:56px;min-height:58px;border:0;border-radius:14px;background:rgba(14,28,16,.5);color:var(--ink);font-size:12px;font-weight:600;line-height:1.2;padding:5px 0;cursor:pointer;touch-action:manipulation}
 .rail b{display:block;font-size:25px;font-weight:400;line-height:1.2;transition:transform .2s}
 .rail button[aria-pressed="true"]{background:rgba(244,248,239,.92);color:#16301a}
 .rail button[aria-pressed="true"] b{transform:scale(1.12)}
-.meta{position:absolute;left:24px;right:80px;bottom:calc(88px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;align-items:center;gap:0 4px;font-size:14px;color:var(--ink-soft)}
+.meta{position:absolute;left:24px;right:80px;bottom:calc(84px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;align-items:center;gap:0 4px;font-size:14px;color:var(--ink-soft)}
 .reel.end{text-align:center;align-content:center;gap:14px;padding:24px}
 .reel.end p{margin:0;max-width:22em;line-height:1.6}
 .reel.end .big{font-size:24px;font-weight:700;letter-spacing:-.02em}
 .reel.end a{color:var(--ink)}
-.bar{position:fixed;z-index:4;left:0;right:0;bottom:calc(20px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;pointer-events:none}
-.bar .pill{pointer-events:auto}
-.mic.rec~#listen,.mic:disabled~#listen{visibility:hidden}
-.row [hidden]+.pill{grid-column:1/-1}
+.tabs{position:fixed;z-index:4;left:0;right:0;bottom:0;display:flex;justify-content:center;background:rgba(20,38,26,.96);padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabs button{flex:0 1 280px;min-height:64px;border:0;background:none;color:rgba(244,248,239,.62);font-size:17px;font-weight:600;cursor:pointer;touch-action:manipulation}
+.tabs button[aria-current="page"]{color:var(--ink);font-weight:800;box-shadow:inset 0 3px 0 var(--hot)}
+.hint{position:absolute;left:24px;bottom:calc(150px + env(safe-area-inset-bottom,0px));margin:0;font-size:15px;font-weight:600;animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateY(-8px)}}
+.row .pill:has(+[hidden]){grid-column:1/-1}
 .making{line-height:1.5;position:fixed;z-index:5;left:0;right:0;bottom:calc(40px + env(safe-area-inset-bottom,0px));text-align:center;font-size:16px;font-weight:600;text-shadow:0 1px 12px var(--shade)}
 @media (max-height:620px){.rail button{min-height:44px;width:48px}.rail b{font-size:19px}.rail{gap:4px;bottom:76px}}
-@media (prefers-reduced-motion: reduce){.reel .say.boom,.sheet{animation:none}}
+@media (prefers-reduced-motion: reduce){.reel .say.boom,.sheet,.hint{animation:none}}
 </style>
 </head>
 <body>
@@ -114,39 +123,38 @@ button,textarea{font-family:inherit}
   <div class="intro-inner">
     <span class="eyebrow">임금님 귀는 당나귀 귀</span>
     <h1>대나무숲</h1>
-    <p class="howto">버튼을 누르고 하고 싶은 말을 크게 외치면, 숲이 메아리로 세 번 돌려줘요.</p>
+    <p class="howto">하고 싶은 말을 크게 외치면 숲이 메아리로 세 번 돌려줘요.</p>
     <button class="enter" id="enter" type="button">숲으로 들어가기</button>
+    <p class="note">외친 말을 글로 바꿀 때만 녹음이 음성 인식 서비스를 거쳐요.</p>
   </div>
 </section>
 
 <section class="screen" id="forest" aria-hidden="true">
-  <span class="tag">대나무숲</span>
-  <div class="dock">
-    <p class="status" id="status" aria-live="polite">바람이 불고 있어요. 준비되면 누르고 외쳐요.</p>
-    <button class="mic" id="mic" type="button">외치기</button>
-    <button class="pill" id="listen" type="button">다른 외침 듣기</button>
+  <div class="dock" id="dock">
+    <p class="status" id="status" aria-live="polite">목소리를 고르고
+빨간 버튼을 눌러 외쳐요</p>
+    <div class="voices" id="voicesA" role="group" aria-label="목소리 고르기"></div>
+    <button class="mic" id="mic" type="button" aria-label="외치기 시작"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5" fill="currentColor"/><path d="M5 11.5a7 7 0 0 0 14 0M12 18.5v3"/></svg><span class="sq"></span></button>
   </div>
 </section>
 
 <div id="reels" tabindex="-1" role="feed" aria-label="다른 사람들의 외침" hidden></div>
-<div class="bar" id="bar" hidden><button class="pill solid" id="shoutToo" type="button">나도 외치기</button></div>
+<nav class="tabs" id="tabs" hidden><button type="button" id="tabShout" aria-current="page">외치기</button><button type="button" id="tabListen">다른 외침 듣기</button></nav>
 
 <div class="sheet" id="sheet" role="dialog" aria-labelledby="sheetT" hidden>
-  <h2 id="sheetT">숲이 들은 말</h2>
-  <textarea id="text" rows="2" maxlength="80" aria-label="외친 말" placeholder="외친 말을 글로 적어 주세요"></textarea>
-  <div class="seg" id="seg" role="group" aria-label="목소리 고르기">
-    <button type="button" data-v="low">바꾼 목소리</button><button type="button" data-v="raw">내 목소리</button><button type="button" data-v="none">글만</button>
-  </div>
+  <div class="head"><h2 id="sheetT">뭐라고 외쳤나요?</h2><button class="link" id="again" type="button">다시 외치기</button></div>
+  <textarea id="text" rows="2" maxlength="80" aria-label="외친 말" placeholder="외친 말을 적어 주세요"></textarea>
+  <div class="voices" id="voicesB" role="group" aria-label="다른 목소리로 들어 보기"></div>
+  <label class="check"><input type="checkbox" id="withVoice" checked>목소리도 함께 올리기</label>
   <p class="note" id="note" aria-live="polite"></p>
-  <div class="row"><button class="pill solid" id="post" type="button">숲에 올리기</button><button class="pill" id="mkvideo" type="button">영상으로 공유하기</button></div>
-  <button class="link" id="again" type="button">그냥 바람에 날려 보내기</button>
+  <div class="row"><button class="pill" id="mkvideo" type="button">영상 공유</button><button class="pill solid" id="post" type="button">숲에 올리기</button></div>
 </div>
 
 <div class="making" id="making" role="status" hidden>메아리를 영상에 담고 있어요<br>화면을 켜 두고 잠시 기다려 주세요</div>
 <div class="sheet" id="vsheet" role="dialog" aria-labelledby="vT" hidden>
   <h2 id="vT">영상이 완성됐어요</h2>
   <video id="video" playsinline controls loop></video>
-  <div class="row"><button class="pill solid" id="share" type="button">공유하기</button><button class="pill" id="save" type="button">저장하기</button></div>
+  <div class="row"><button class="pill" id="save" type="button">저장하기</button><button class="pill solid" id="share" type="button">공유하기</button></div>
   <button class="link" id="vclose" type="button">돌아가기</button>
 </div>
 
@@ -455,36 +463,41 @@ const intro=document.getElementById('intro'),forest=document.getElementById('for
 document.getElementById('enter').addEventListener('click',()=>{
   initAudio();if(ac.state==='suspended')ac.resume();
   intro.setAttribute('aria-hidden','true');forest.setAttribute('aria-hidden','false');
-  pitch=.12;pulse=.6;setTimeout(()=>document.getElementById('mic').focus({preventScroll:true}),900)});
+  pitch=.12;pulse=.6;tab(false);loadPets()});
 
 /* ================= shout: tap to start and stop, or hold ================= */
-const $=id=>document.getElementById(id),mic=$('mic'),status=$('status');
-const MAX=8,LOW=.78; // seconds per shout; playback rate of the disguised voice
-let stream,rec,chunks,analyser,meterId,recog,heard='',phase='idle',pressedAt=0,startAt=0,autoStop,voiceBuf=null;
+const $=id=>document.getElementById(id),mic=$('mic'),status=$('status'),dock=$('dock');
+const MAX=8,READY='목소리를 고르고\n빨간 버튼을 눌러 외쳐요'; // MAX: seconds per shout
+/* On Apple's engine speech recognition and recording fight over the microphone and mute each other (WebKit bug 321436),
+   so there the recording is turned into text by our server instead. */
+const APPLE=/Apple/.test(navigator.vendor||'');
+let stream,rec,chunks,analyser,meterId,recog,heard='',phase='idle',pressedAt=0,startAt=0,autoStop,voiceBuf=null,shoutNo=0,sttReady=false;
 const session=t=>{try{if(navigator.audioSession)navigator.audioSession.type=t}catch(_){}};
-const after=['또 외쳐도 돼요.','대나무가 대신 흔들려 줬어요.','속이 좀 시원해졌어요?'];
 const say=t=>status.textContent=t;
-function idle(){phase='idle';micLevel=0;mic.style.setProperty('--lvl',0);mic.classList.remove('rec');mic.textContent='외치기';mic.disabled=false}
+function tab(listen){$('tabs').hidden=false;$('tabShout')[listen?'removeAttribute':'setAttribute']('aria-current','page');$('tabListen')[listen?'setAttribute':'removeAttribute']('aria-current','page')}
+function idle(){phase='idle';micLevel=0;mic.style.setProperty('--lvl',0);mic.classList.remove('rec');dock.classList.remove('rec');mic.setAttribute('aria-label','외치기 시작');mic.disabled=false}
 async function start(){
-  phase='asking';stopEcho();initAudio();session('play-and-record');
+  phase='asking';stopEcho();initAudio();session('play-and-record');say('마이크를 켜고 있어요');
   try{if(ac.state!=='running')await ac.resume();
     stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:false,autoGainControl:false}})}
   catch(err){idle();session('playback');
-    say(err&&err.name==='NotFoundError'?'마이크를 찾지 못했어요. 마이크를 연결하고 다시 눌러 주세요.':'마이크 사용이 허용되지 않았어요. 브라우저 설정에서 마이크를 허용하고 다시 눌러 주세요.');return}
+    say(err&&err.name==='NotFoundError'?'마이크를 찾지 못했어요. 마이크를 연결하고 다시 눌러 주세요.':'마이크가 꺼져 있어요. 브라우저 설정에서 마이크를 허용하고 다시 눌러 주세요.');return}
   chunks=[];rec=new MediaRecorder(stream);rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);rec.onstop=finish;rec.start();startAt=performance.now();
+  if(ac.state!=='running')ac.resume();
   const src=ac.createMediaStreamSource(stream);analyser=ac.createAnalyser();analyser.fftSize=512;src.connect(analyser);
-  const arr=new Uint8Array(analyser.fftSize);
+  const arr=new Uint8Array(analyser.fftSize);let shown=-1;
   (function meter(){analyser.getByteTimeDomainData(arr);let m=0;for(const v of arr)m=Math.max(m,Math.abs(v-128));
-    micLevel+=(Math.min(1,m/80)-micLevel)*.3;mic.style.setProperty('--lvl',micLevel);meterId=requestAnimationFrame(meter)})();
-  heard='';const SR=window.SpeechRecognition||window.webkitSpeechRecognition;recog=null;
-  if(SR){try{recog=new SR();recog.lang='ko-KR';recog.interimResults=true;
-    recog.onresult=e=>{heard=[...e.results].map(r=>r[0].transcript).join(' ').trim();if(!$('sheet').hidden&&!$('text').dataset.touched)$('text').value=heard.slice(0,80)};recog.start()}catch(_){recog=null}}
-  phase='rec';mic.classList.add('rec');mic.innerHTML='다<br>외쳤어요';say('지금 크게 외쳐요!');
+    micLevel+=(Math.min(1,m/80)-micLevel)*.3;mic.style.setProperty('--lvl',micLevel);
+    const left=Math.ceil(MAX-(performance.now()-startAt)/1000);if(left!==shown&&left>0){shown=left;say('지금 크게 외쳐요! '+left+'초\n다 외쳤으면 네모를 눌러요')}
+    meterId=requestAnimationFrame(meter)})();
+  heard='';shoutNo++;const SR=window.SpeechRecognition||window.webkitSpeechRecognition;recog=null;
+  if(SR&&!APPLE&&!sttReady){try{const no=shoutNo;recog=new SR();recog.lang='ko-KR';recog.interimResults=true;
+    recog.onresult=e=>{if(no===shoutNo)gotText([...e.results].map(r=>r[0].transcript).join(' '))};recog.start()}catch(_){recog=null}}
+  phase='rec';mic.classList.add('rec');dock.classList.add('rec');mic.setAttribute('aria-label','다 외쳤어요');
   autoStop=setTimeout(stop,MAX*1000)}
 function stop(){if(phase!=='rec')return;phase='busy';clearTimeout(autoStop);cancelAnimationFrame(meterId);
-  micLevel=0;mic.style.setProperty('--lvl',0);mic.classList.remove('rec');mic.textContent='외치기';mic.disabled=true;
-  try{recog&&recog.stop()}catch(_){}
-  setTimeout(()=>{if(rec.state!=='inactive')rec.stop();stream.getTracks().forEach(t=>t.stop());session('playback')},150)}
+  micLevel=0;mic.style.setProperty('--lvl',0);mic.classList.remove('rec');mic.disabled=true;say('숲에 울려 퍼지고 있어요');
+  setTimeout(()=>{try{recog&&recog.stop()}catch(_){}if(rec.state!=='inactive')rec.stop();stream.getTracks().forEach(t=>t.stop());session('playback')},200)}
 /* mono, silence trimmed from both ends, evened out in loudness; null when nothing was heard */
 function tidy(buf){const n=buf.length,sr=buf.sampleRate,m=new Float32Array(n);
   for(let c=0;c<buf.numberOfChannels;c++){const d=buf.getChannelData(c);for(let i=0;i<n;i++)m[i]+=d[i]/buf.numberOfChannels}
@@ -493,15 +506,20 @@ function tidy(buf){const n=buf.length,sr=buf.sampleRate,m=new Float32Array(n);
   a=Math.max(0,a-pad);b=Math.min(n,b+pad*2);b=Math.min(b,a+Math.floor(sr*MAX));
   const out=ac.createBuffer(1,b-a,sr),d=out.getChannelData(0),k=.92/peak,f=Math.min(Math.round(sr*.02),(b-a)>>1);
   for(let i=0;i<b-a;i++)d[i]=m[a+i]*k*Math.min(1,i/f,(b-a-i)/f);return out}
-const words=()=>{const t=(heard||'').trim();return t?(/[!?.~]$/.test(t)?t:t+'!'):'아아아아!'};
+const shouted=t=>/[!?.~]$/.test(t)?t:t+'!';
 const decode=ab=>new Promise((ok,no)=>{const p=ac.decodeAudioData(ab,ok,no);if(p&&p.catch)p.catch(no)});
-async function finish(){
-  if(performance.now()-startAt<600){idle();say('너무 짧았어요. 누르고 크게 외쳐 주세요.');return}
+/* text arrives after the shout: fill the box unless the person is already typing */
+function gotText(t){heard=(t||'').trim().slice(0,80);if(heard&&!sheet.hidden&&!text.dataset.touched){text.value=heard;text.placeholder=PH}}
+async function finish(){const no=shoutNo;
+  if(performance.now()-startAt<700){idle();say('너무 짧았어요. 누르고 크게 외쳐 주세요.');return}
   try{voiceBuf=tidy(await decode(await new Blob(chunks,{type:rec.mimeType}).arrayBuffer()));chunks=null}
   catch(err){idle();say('녹음을 읽지 못했어요. 한 번만 다시 외쳐 주세요.');return}
   if(!voiceBuf){idle();say('소리가 들리지 않았어요. 조금 더 크게 외쳐 주세요.');return}
-  const {gap,total}=playEcho(voiceBuf);say('메아리가 숲을 지나가요');flyWords(words(),gap);
-  setTimeout(openSheet,total*1000)}
+  fxCache.clear();const buf=await fx(voice);
+  const asked=sttReady?transcribe(voiceBuf).then(t=>{if(no===shoutNo)gotText(t)}).catch(()=>{}).then(()=>{if(no===shoutNo)text.placeholder=PH}):null;
+  const {gap}=playEcho(buf);openSheet(!!asked);
+  if(asked)await Promise.race([asked,new Promise(r=>setTimeout(r,2200))]);
+  if(no===shoutNo&&playing)flyWords(shouted(heard||cry()),gap)}
 mic.addEventListener('pointerdown',ev=>{ev.preventDefault();pressedAt=performance.now();
   if(phase==='idle'){try{mic.setPointerCapture(ev.pointerId)}catch(_){}start()}else if(phase==='rec')stop()});
 /* released after a real hold: stop. A quick tap keeps listening until the next tap. */
@@ -509,6 +527,40 @@ mic.addEventListener('pointerdown',ev=>{ev.preventDefault();pressedAt=performanc
 mic.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();phase==='idle'?start():stop()}});
 mic.addEventListener('contextmenu',e=>e.preventDefault());
 if(!navigator.mediaDevices||!window.MediaRecorder){mic.disabled=true;say('이 브라우저에서는 마이크를 쓸 수 없어요. 크롬이나 사파리로 열어 주세요.')}
+
+/* ================= funny voices, made on the device ================= */
+const VOICES=[['raw','🙂','그대로'],['dog','🐶','강아지'],['cat','🐱','고양이'],['squirrel','🐿️','다람쥐'],['monster','👹','괴물'],['robot','🤖','로봇']];
+const FS=24000,fxCache=new Map();let pets=null;
+const cry=()=>({dog:'멍멍!',cat:'야옹!'}[voice]||'아아아아!');
+async function loadPets(){if(pets)return pets;try{const j=await (await fetch('pets.json')).json();
+  pets={};for(const k in j)pets[k]=j[k].map(b=>unpackVoice(b))}catch(_){pets=null}return pets}
+async function resampled(buf,sr){const oc=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,Math.ceil(buf.duration*sr),sr),s=oc.createBufferSource();
+  s.buffer=buf;s.connect(oc.destination);s.start();return (await oc.startRendering()).getChannelData(0)}
+/* change pitch by r and keep the length: overlap-add stretch, then read it back r times faster */
+function pitch_(x,r){const N=1024,H=512,n=x.length,m=Math.ceil(n*r),st=new Float32Array(m+N*2),w=new Float32Array(N);
+  for(let i=0;i<N;i++)w[i]=.5-.5*Math.cos(2*Math.PI*i/N);
+  let prev=0;for(let k=0;k*H<m;k++){const ideal=Math.round(k*H/r);let best=ideal;
+    if(k){let top=-Infinity;for(let d=-280;d<=280;d+=4){const p=ideal+d;if(p<0||p+N>=n)continue;let c=0;for(let j=0;j<H;j+=4)c+=x[p+j]*(x[prev+H+j]||0);if(c>top){top=c;best=p}}}
+    for(let i=0;i<N;i++)st[k*H+i]+=(x[best+i]||0)*w[i];prev=best}
+  const y=new Float32Array(n);for(let i=0;i<n;i++){const p=i*r,a=p|0,f=p-a;y[i]=(st[a]||0)*(1-f)+(st[a+1]||0)*f}return y}
+/* where the syllables are: loud peaks at least minGap apart */
+function beats(x,minGap){const W=FS/100|0,e=[];for(let i=0;i+W<=x.length;i+=W){let q=0;for(let j=0;j<W;j++)q+=x[i+j]**2;e.push(Math.sqrt(q/W))}
+  const s=e.map((_,i)=>{let q=0,c=0;for(let j=-3;j<=3;j++)if(e[i+j]!=null){q+=e[i+j];c++}return q/c}),top=Math.max(...s),out=[];
+  for(let i=0;i<s.length;i++){if(s[i]<top*.22||s[i]<(s[i-1]||0)||s[i]<(s[i+1]||0))continue;const L=out[out.length-1];
+    if(L&&i-L.i<minGap*100){if(s[i]>L.v)Object.assign(L,{i,v:s[i]})}else out.push({i,v:s[i]})}
+  return out.map(b=>({t:Math.max(0,b.i/100-.07),v:b.v/top}))}
+function lay(y,clip,t,g,r){const d=clip.getChannelData(0),step=16000/FS*r,o=t*FS|0;for(let i=0;i*step<d.length-1&&o+i<y.length;i++){const p=i*step,a=p|0;y[o+i]+=(d[a]+(d[a+1]-d[a])*(p-a))*g}}
+async function fx(kind){const src=voiceBuf;if(!src||kind==='raw')return src;if(fxCache.has(kind))return fxCache.get(kind);
+  const x=await resampled(src,FS);let y;
+  if(kind==='squirrel')y=pitch_(x,1.85);
+  else if(kind==='monster'){const a=pitch_(x,.62),b=pitch_(x,.47);y=a.map((v,i)=>Math.tanh((v+b[i]*.6)*2.4))}
+  else if(kind==='robot'){y=new Float32Array(x.length);const D=FS*.009|0;for(let i=0;i<x.length;i++)y[i]=x[i]*(.35+.65*Math.sign(Math.sin(2*Math.PI*62*i/FS)))+(y[i-D]||0)*.55}
+  else{const P=await loadPets(),dog=kind==='dog',clips=P&&P[kind],v=pitch_(x,dog?1.42:1.6),extra=FS*.35|0;y=new Float32Array(x.length+extra);
+    for(let i=0;i<v.length;i++)y[i]=v[i]*(clips?.5:1);
+    if(clips)beats(x,dog?.24:.75).forEach((b,i)=>lay(y,clips[i%clips.length],b.t,.45+.5*b.v,dog?.94+.05*(i*7%5):.95+.06*(i%3)))}
+  let peak=0;for(const v of y)peak=Math.max(peak,Math.abs(v));const out=ac.createBuffer(1,y.length,FS),d=out.getChannelData(0),k=.92/(peak||1);
+  for(let i=0;i<y.length;i++)d[i]=y[i]*k*Math.min(1,(y.length-i)/600);
+  if(src===voiceBuf)fxCache.set(kind,out);return out}
 
 /* ================= shared forest (Supabase) ================= */
 const API='https://neoisnzhuilcfqrgnewy.supabase.co/rest/v1/rpc/',KEY='sb_publishable_4m1qpPaiR2k_yotXySvWiw_8jH5xh4V';
@@ -519,44 +571,53 @@ const adminKey=(location.hash.match(/k=([0-9a-f]+)/)||[])[1]||null;
 async function rpc(fn,args){const res=await fetch(API+fn,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY},body:JSON.stringify(args)});
   const t=await res.text(),j=t?JSON.parse(t):null;if(!res.ok)throw new Error(j&&j.message||'network');return j}
 /* 16 kHz mono mu-law: small, and every browser can play it back because we decode it ourselves */
-async function packVoice(buf,rate){const SR=16000,n=Math.ceil(buf.duration/rate*SR),oc=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,n,SR);
-  const s=oc.createBufferSource();s.buffer=buf;s.playbackRate.value=rate;s.connect(oc.destination);s.start();
-  const d=(await oc.startRendering()).getChannelData(0),u=new Uint8Array(n);
+async function packVoice(buf){const d=await resampled(buf,16000),n=d.length,u=new Uint8Array(n);
   for(let i=0;i<n;i++){const x=Math.max(-1,Math.min(1,d[i]));u[i]=Math.round((Math.sign(x)*Math.log(1+255*Math.abs(x))/Math.log(256)+1)*127.5)}
   let str='';for(let i=0;i<n;i+=8192)str+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(str)}
 function unpackVoice(b64){const str=atob(b64),n=str.length,b=ac.createBuffer(1,n,16000),d=b.getChannelData(0);
   for(let i=0;i<n;i++){const y=str.charCodeAt(i)/127.5-1;d[i]=Math.sign(y)*(Math.pow(256,Math.abs(y))-1)/255}return b}
+/* speech to text on our server; until it is switched on, sttReady stays false and people type */
+const STT=API.replace('/rest/v1/rpc/','/functions/v1/bam-stt');
+async function askSTT(){try{const r=await fetch(STT,{headers:{apikey:KEY}});sttReady=!!(await r.json()).ready}catch(_){sttReady=false}}
+askSTT();
+async function transcribe(buf){const c=new AbortController(),t=setTimeout(()=>c.abort(),9000);
+  try{const r=await fetch(STT,{method:'POST',signal:c.signal,headers:{'Content-Type':'application/json',apikey:KEY},body:JSON.stringify({dev,audio:await packVoice(buf)})});
+    if(!r.ok)throw new Error('stt');return (await r.json()).text||''}finally{clearTimeout(t)}}
 
-/* ================= sheet: post it, film it, or let it go ================= */
-const sheet=$('sheet'),text=$('text'),note=$('note');
-let voice='low';
-const NOTE={low:'목소리를 낮게 바꿔 올려요. 말투로는 알아볼 수도 있어요.',raw:'내 목소리가 그대로 들려요. 아는 사람은 알아볼 수 있어요.',none:'목소리 없이 글만 올려요.'};
+/* ================= after the shout: fix the words, try other voices, post or film ================= */
+const sheet=$('sheet'),text=$('text'),note=$('note'),PH='외친 말을 적어 주세요',HOW=()=>APPLE&&!sttReady?PH+'. 키보드의 마이크로 말해도 돼요':PH;
+let voice=store.get('bam_voice');if(!VOICES.some(v=>v[0]===voice))voice='raw';
 function info(t,err){note.textContent=t;note.classList.toggle('err',!!err)}
-function setVoice(v,preview){voice=v;for(const b of $('seg').children)b.setAttribute('aria-pressed',b.dataset.v===v);
-  info(NOTE[v]+' 숲에 올리면 누구나 볼 수 있으니 실명과 전화번호는 빼 주세요.');
-  if(preview){if(v==='none')stopEcho();else playEcho(voiceBuf,v==='low'?LOW:1)}}
-$('seg').addEventListener('click',e=>{const v=e.target.dataset.v;if(v)setVoice(v,true)});
-text.addEventListener('input',()=>text.dataset.touched='1');
-function openSheet(){idle();mic.disabled=true;delete text.dataset.touched;text.value=(heard||'').slice(0,80);setVoice(voice);forest.setAttribute('aria-hidden','true');sheet.hidden=false}
-function closeSheet(){sheet.hidden=true;stopEcho();voiceBuf=null;text.value='';toForest(after[Math.floor(Math.random()*after.length)])}
-function toForest(t){forest.setAttribute('aria-hidden','false');if(navigator.mediaDevices&&window.MediaRecorder)mic.disabled=false;if(t)say(t)}
-$('again').onclick=closeSheet;
+const tellPost=()=>info((voice==='raw'&&$('withVoice').checked?'내 목소리가 그대로 올라가요. ':'')+'올린 외침은 누구나 볼 수 있어요. 실명과 전화번호는 빼 주세요.');
+for(const id of ['voicesA','voicesB'])for(const [k,e,n] of VOICES){const b=document.createElement('button');b.type='button';b.dataset.v=k;
+  const i=document.createElement('b');i.textContent=e;b.append(i,n);b.onclick=()=>pickVoice(k,id==='voicesB');$(id).append(b)}
+function paintVoice(){for(const b of document.querySelectorAll('.voices button'))b.setAttribute('aria-pressed',b.dataset.v===voice)}
+async function pickVoice(k,replay){voice=k;store.set('bam_voice',k);paintVoice();
+  if(replay){tellPost();const b=await fx(k);if(voice===k&&!sheet.hidden){const {gap}=playEcho(b);flyWords(shouted(text.value.trim()||cry()),gap)}return}
+  say(k==='raw'?'내 목소리 그대로 돌아와요':VOICES.find(v=>v[0]===k)[2]+' 목소리로 바뀌어 돌아와요');
+  const P=(k==='dog'||k==='cat')&&await loadPets();if(P&&voice===k&&phase==='idle'){stopEcho();const s=ac.createBufferSource(),g=ac.createGain();g.gain.value=.6;s.buffer=P[k][0];s.connect(g);g.connect(master);g.connect(reverb);s.start()}}
+paintVoice();
+text.addEventListener('input',()=>text.dataset.touched='1');$('withVoice').onchange=tellPost;
+function openSheet(waiting){idle();delete text.dataset.touched;text.value=heard;text.placeholder=waiting?'글로 바꾸고 있어요':HOW();paintVoice();tellPost();
+  forest.setAttribute('aria-hidden','true');$('tabs').hidden=true;sheet.hidden=false;sheet.scrollTop=0}
+function toForest(t){forest.setAttribute('aria-hidden','false');tab(false);if(navigator.mediaDevices&&window.MediaRecorder)mic.disabled=false;if(t)say(t)}
+$('again').onclick=()=>{shoutNo++;sheet.hidden=true;stopEcho();voiceBuf=null;fxCache.clear();text.value='';toForest(READY)};
 const ERR={too_fast:'조금 천천히 올려 주세요. 잠시 뒤에 다시 올릴 수 있어요.',personal_info:'전화번호나 링크, 계정은 올릴 수 없어요. 빼고 다시 올려 주세요.',bad_text:'외친 말을 글로 적어 주세요.'};
 const errText=e=>ERR[e.message]||'숲에 닿지 못했어요. 인터넷을 확인하고 다시 눌러 주세요.';
 const HURT=/죽고\s*싶|죽을래|자살|자해|살기\s*싫/;
 $('post').onclick=async()=>{const body=text.value.trim();if(!body){info(ERR.bad_text,true);text.focus();return}
   const b=$('post');b.disabled=true;b.textContent='올리는 중';stopEcho();
-  try{await rpc('bam_post',{p_dev:dev,p_body:body,p_voice:voice==='none'?null:await packVoice(voiceBuf,voice==='low'?LOW:1)});
-    sheet.hidden=true;voiceBuf=null;await openReels(HURT.test(body))}
+  try{await rpc('bam_post',{p_dev:dev,p_body:body,p_voice:$('withVoice').checked?await packVoice(await fx(voice)):null});
+    shoutNo++;sheet.hidden=true;voiceBuf=null;fxCache.clear();await openReels(HURT.test(body))}
   catch(e){info(errText(e),true)}
   b.disabled=false;b.textContent='숲에 올리기'};
 
 /* ================= echo as a video ================= */
 let clip=null;
-$('mkvideo').onclick=async()=>{const body=text.value.trim()||'아아아아!';
+$('mkvideo').onclick=async()=>{const body=text.value.trim()||cry();
   const vc=document.createElement('canvas');
   if(!vc.captureStream){info('이 브라우저에서는 영상을 만들 수 없어요. 크롬이나 사파리 최신 버전으로 열어 주세요.',true);return}
-  stopEcho();vc.width=720;vc.height=1280;const g=vc.getContext('2d');
+  const vbuf=await fx(voice);stopEcho();vc.width=720;vc.height=1280;const g=vc.getContext('2d');
   const F=s=>s+' "Pretendard Variable","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
   try{await Promise.race([Promise.all([document.fonts.load(F('800 60px'),body+'대나무숲'),document.fonts.load(F('500 26px'),'임금님 귀는 당나귀')]),new Promise(r=>setTimeout(r,800))])}catch(_){}
   g.font=F('800 60px');const lines=wrapText(g,body,620);
@@ -585,7 +646,7 @@ $('mkvideo').onclick=async()=>{const body=text.value.trim()||'아아아아!';
     clip={file:new File([blob],'bamboo-echo.'+(mp4?'mp4':'webm'),{type:blob.type}),url:URL.createObjectURL(blob)};
     $('video').src=clip.url;$('share').hidden=!(navigator.canShare&&navigator.canShare({files:[clip.file]}));$('vsheet').hidden=false};
   vr.start(1000);
-  const {gap,total}=playEcho(voice==='none'?null:voiceBuf,voice==='low'?LOW:1);flyWords(/[!?.~]$/.test(body)?body:body+'!',gap);
+  const {gap,total}=playEcho(vbuf);flyWords(shouted(body),gap);
   setTimeout(()=>{if(vr.state!=='inactive')vr.stop()},Math.max(total,gap*2+4.4)*1000)};
 $('share').onclick=async()=>{try{await navigator.share({files:[clip.file],title:'대나무숲'})}catch(e){if(e.name!=='AbortError')$('save').click()}};
 $('save').onclick=()=>{const a=document.createElement('a');a.href=clip.url;a.download=clip.file.name;document.body.append(a);a.click();a.remove()};
@@ -638,12 +699,14 @@ async function openReels(care){initAudio();if(ac.state!=='running')ac.resume();s
   endCard=el('section','reel end');const box=el('div');box.style.cssText='display:grid;gap:12px;justify-items:center';
   box.append(el('p','big','숲의 소리를 모으고 있어요'),el('p','sub',''));
   const help=el('p','note','마음이 많이 힘들 땐 혼자 두지 마세요. 자살예방상담전화 ');const a=el('a','','109');a.href='tel:109';help.append(a,'번은 24시간 열려 있어요.');box.append(help);
-  endCard.append(box);reels.append(endCard);seen.observe(endCard);reels.hidden=false;$('bar').hidden=false;
-  await load();reels.scrollTop=0;reels.focus({preventScroll:true});
+  endCard.append(box);reels.append(endCard);seen.observe(endCard);reels.hidden=false;tab(true);
+  await load();reels.scrollTop=0;if(list.length>1&&!store.get('bam_swiped')){reels.firstChild.append(el('p','hint','위로 넘기면 다음 외침이 들려요'));
+    reels.addEventListener('scroll',()=>{store.set('bam_swiped','1');const x=reels.querySelector('.hint');if(x)x.remove()},{once:true})}
+  reels.focus({preventScroll:true});
   if(care&&list.length){const h=help.cloneNode(true);h.style.cssText='position:absolute;left:24px;right:80px;top:calc(28px + env(safe-area-inset-top,0px))';reels.firstChild.append(h)}}
-function closeReels(){feedRun++;stopEcho();current=null;reels.hidden=true;$('bar').hidden=true;reelYaw=0;toForest('준비되면 누르고 외쳐요.')}
-$('listen').onclick=()=>{if(phase==='idle')openReels()};
-$('shoutToo').onclick=closeReels;
+function closeReels(){feedRun++;stopEcho();current=null;reels.hidden=true;reelYaw=0;toForest(READY)}
+$('tabListen').onclick=()=>{if(phase==='idle'&&reels.hidden)openReels()};
+$('tabShout').onclick=()=>{if(!reels.hidden)closeReels()};
 addEventListener('keydown',e=>{if(reels.hidden||(e.key!=='ArrowDown'&&e.key!=='ArrowUp'))return;e.preventDefault();reels.scrollBy({top:(e.key==='ArrowDown'?1:-1)*reels.clientHeight,behavior:'smooth'})});
 })();
 </script>
