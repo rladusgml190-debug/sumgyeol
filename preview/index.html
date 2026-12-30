@@ -218,6 +218,12 @@ body.night .mood > span { color: #eef3f1; text-shadow: 0 1px 12px rgba(5,12,28,.
 body.night .tools .chip.link { color: #eef3f1; text-shadow: 0 1px 10px rgba(5,12,28,.9); }
 .unlock { border-radius: 20px; padding: 14px 18px; }
 
+/* 광고 자리: 쓰고 숨 고르는 동안엔 숨기고, 끝 화면에서만 보여요 */
+.ad-slot { display: none; width: min(320px, 100%); height: 50px; box-sizing: border-box; border-radius: 10px; border: 1px dashed rgba(52,71,74,.35); background: rgba(251,246,238,.55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); place-items: center; pointer-events: auto; }
+.ad-slot span { font-size: 11.5px; letter-spacing: .04em; color: var(--ink-soft); }
+body.m-end .ad-slot { display: grid; }
+body.night .ad-slot { background: rgba(20,28,44,.55); border-color: rgba(238,243,241,.3); }
+body.night .ad-slot span { color: #b8c6c8; }
 </style>
 
 <canvas id="sea" aria-label="바닷가 모래. 손가락이나 마우스로 모래 위에 글씨를 쓸 수 있어요"></canvas>
@@ -326,6 +332,7 @@ body.night .tools .chip.link { color: #eef3f1; text-shadow: 0 1px 10px rgba(5,12
       <button class="chip" id="shareSea" hidden>내 바다 사진 보내기</button>
       <button class="chip link" id="endBell" hidden>매일 숨 고를 시간 알려 줘요</button>
     </div>
+    <aside class="ad-slot" id="adSlot" aria-label="광고"><span>AD · 광고 자리 (320×50)</span></aside>
   </section>
 </div>
 
