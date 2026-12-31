@@ -344,12 +344,12 @@ function wrapText(g,text,max){const out=[];let line='';
     while(g.measureText(word).width>max){let n=word.length-1;while(n>1&&g.measureText(word.slice(0,n)).width>max)n--;out.push(word.slice(0,n));word=word.slice(n)}
     line=word}
   if(line)out.push(line);return out}
-async function wordSprite(text,ink='#fffaf0'){
+async function wordSprite(text){
   try{await Promise.race([document.fonts.load(FONT,text),new Promise(r=>setTimeout(r,600))])}catch(_){}
   const c=document.createElement('canvas'),g=c.getContext('2d');g.font=FONT;
   const lines=wrapText(g,text,1100),LH=148;
   c.width=Math.ceil(Math.max(...lines.map(l=>g.measureText(l).width)))+80;c.height=lines.length*LH+56;
-  g.font=FONT;g.textBaseline='middle';g.textAlign='center';g.fillStyle=ink;g.shadowColor='rgba(255,246,226,.95)';
+  g.font=FONT;g.textBaseline='middle';g.textAlign='center';g.fillStyle='#fffaf0';g.shadowColor='rgba(255,240,210,.9)';
   for(const blur of [28,0]){g.shadowBlur=blur;lines.forEach((l,i)=>g.fillText(l,c.width/2,28+LH*(i+.5)))}
   const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;
   return {tex:t,aspect:c.width/c.height,lines:lines.length}}
@@ -357,30 +357,19 @@ const flyers=[];
 /* the shout comes back three times, each one farther away */
 const ECHO=[{d:3.8,o:1,y:2.2},{d:7.5,o:.72,y:2.8},{d:13,o:.46,y:3.2}];
 let flyRun=0;
-/* run: what playEcho returned (when each echo starts, how big its words are, and the punchline) */
-async function flyWords(text,run,far){
-  const no=++flyRun,born=performance.now(),{tex,aspect,lines}=await wordSprite(text),late=performance.now()-born;
-  const tag=run.tag?await wordSprite(run.tag,'#e2532b'):null;
-  if(no!==flyRun)return;
-  const go=(w,E,i,size,ms,dur)=>setTimeout(()=>{
-    if(no!==flyRun)return;
-    const D=E.d+(far?5:0),mat=new THREE.SpriteMaterial({map:w.tex,transparent:true,opacity:0,depthWrite:false,fog:true});
-    const sp=new THREE.Sprite(mat);const hgt=(.75+D*.03)*(w.lines*.8+.2)*size;sp.scale.set(hgt*w.aspect,hgt,1);
+async function flyWords(text,gap,far){
+  const run=++flyRun,{tex,aspect,lines}=await wordSprite(text);
+  if(run!==flyRun)return;
+  ECHO.forEach((E,i)=>setTimeout(()=>{
+    if(run!==flyRun)return;
+    const D=E.d+(far?5:0),mat=new THREE.SpriteMaterial({map:tex,transparent:true,opacity:0,depthWrite:false,fog:true});
+    const sp=new THREE.Sprite(mat);const hgt=(.75+D*.03)*(lines*.8+.2);sp.scale.set(hgt*aspect,hgt,1);
     const fwd=new THREE.Vector3();camera.getWorldDirection(fwd);fwd.y=0;fwd.normalize();const right=new THREE.Vector3(-fwd.z,0,fwd.x);
-    const half=Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*D*camera.aspect+hgt*w.aspect*.6+1;
+    const half=Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*D*camera.aspect+hgt*aspect*.6+1;
     const center=camera.position.clone().addScaledVector(fwd,D);center.y=E.y;
-    flyers.push({sp,mat,center,right,half,dir:i%2?-1:1,t0:clock.elapsedTime,dur:reduce?1.2:dur,o:E.o*(far?.55:1),shake:run.shake||0});
-    scene.add(sp);pulse+=.9*E.o*size;
-  },Math.max(0,ms-late));
-  const E=run.tag?ECHO.map((e,i)=>({d:[3.8,5.5,7.5][i],o:[1,.9,.85][i],y:e.y})):ECHO;
-  run.times.forEach((t,i)=>go({tex,aspect,lines},E[i],i,run.size[i],t*1000,Math.min(4.6,Math.max(2.2,run.lens[i]+1.4))));
-  /* the punchline pops up in the middle of the view, clear of the sheet */
-  if(tag)setTimeout(()=>{if(no!==flyRun)return;
-    const D=4.2,mat=new THREE.SpriteMaterial({map:tag.tex,transparent:true,opacity:0,depthWrite:false,depthTest:false,fog:false}),sp=new THREE.Sprite(mat);sp.renderOrder=9;
-    const hh=Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*D,frame=Math.min(camera.aspect,.5625),wide=Math.min(hh*2*frame*.86,.8*tag.aspect),dir=new THREE.Vector3(),up=new THREE.Vector3(0,1,0).applyQuaternion(camera.quaternion);
-    camera.getWorldDirection(dir);
-    flyers.push({sp,mat,center:camera.position.clone().addScaledVector(dir,D).addScaledVector(up,hh*.4),right:up,half:0,dir:0,t0:clock.elapsedTime,dur:2.8,o:1,shake:1,pop:[wide,wide/tag.aspect]});
-    scene.add(sp);pulse+=.8},Math.max(0,run.endAt*1000-late));
+    flyers.push({sp,mat,center,right,half,dir:i%2?-1:1,t0:clock.elapsedTime,dur:reduce?1.2:3.4+i*.6,o:E.o*(far?.55:1)});
+    scene.add(sp);pulse+=.9*E.o;
+  },i*gap*1000));
 }
 
 /* ================= camera + look ================= */
@@ -424,9 +413,8 @@ function frame(){
   for(let i=flyers.length-1;i>=0;i--){const F=flyers[i],k=(t-F.t0)/F.dur;
     if(k>=1){scene.remove(F.sp);F.mat.dispose();flyers.splice(i,1);continue}
     const e2=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
-    F.sp.position.copy(F.center).addScaledVector(F.right,F.dir*(-F.half+2*F.half*e2));F.sp.position.y+=Math.sin(k*Math.PI)*.5+F.shake*Math.sin(t*34)*.05;
-    F.mat.opacity=F.o*Math.min(1,k*(F.pop?18:6),(1-k)*6);
-    if(F.pop){const z=reduce?1:1+.7*Math.exp(-k*16)*Math.cos(k*42);F.sp.scale.set(F.pop[0]*z,F.pop[1]*z,1)}}
+    F.sp.position.copy(F.center).addScaledVector(F.right,F.dir*(-F.half+2*F.half*e2));F.sp.position.y+=Math.sin(k*Math.PI)*.5;
+    F.mat.opacity=F.o*Math.min(1,k*6,(1-k)*6)}
   renderer.render(scene,camera);if(film)film();requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 
@@ -456,58 +444,19 @@ function sound(g){if(!ac||ac.currentTime-lastSnd<.07)return;lastSnd=ac.currentTi
 let playing=null;
 function stopEcho(){flyRun++;if(!playing)return;const p=playing;playing=null;clearTimeout(p.timer);
   p.out.gain.setTargetAtTime(0,ac.currentTime,.05);setTimeout(()=>{p.srcs.forEach(s=>{try{s.stop()}catch(_){}});p.out.disconnect();p.wet.disconnect()},400)}
-/* buf: AudioBuffer or null (words only); buf.kind and buf.v pick the sketch. Returns when each echo starts and how long it all takes. */
-function playEcho(buf){stopEcho();const now=ac.currentTime+.05;
-  const plan=buf?(buf.plan&&buf.plan.v===buf.v?buf.plan:buf.plan=Object.assign(sketch(buf.getChannelData(0),buf.sampleRate,buf.kind,buf.v),{v:buf.v})):null,funny=!!(plan&&plan.end);
-  const mk=x=>{const b=ac.createBuffer(1,x.length,buf.sampleRate);b.getChannelData(0).set(x);return b};
-  if(plan&&!plan.bufs){plan.bufs=plan.takes.map(mk);plan.last=plan.end&&mk(plan.end)}
-  const lens=plan?plan.bufs.map(b=>b.duration):[1,1,1],times=[0];for(let i=0;i<2;i++)times.push(times[i]+Math.min(9,Math.max(.95,lens[i]*.95+.12)));
-  const endAt=times[2]+lens[2]+.12,total=(funny?endAt+plan.last.duration:times[2]+lens[2])+1.6;
+/* buf: AudioBuffer or null (words only). Returns seconds between echoes and the total length. */
+function playEcho(buf,rate=1){stopEcho();const now=ac.currentTime+.05,len=buf?buf.duration/rate:1;
+  const gap=Math.max(1.05,len+.25),total=gap*2+len+1.8;
   const out=ac.createGain(),wet=ac.createGain();out.connect(master);wet.connect(reverb);
-  const run={out,wet,srcs:[],times,lens,endAt,total,tag:funny?plan.tag:null,size:plan?plan.size:[1,1,1],shake:buf&&buf.kind==='robot'?1:0};playing=run;
-  const put=(b,t,vol,dull,side,echo)=>{const src=ac.createBufferSource();src.buffer=b;
-    const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=dull;const gn=ac.createGain();gn.gain.value=vol;src.connect(f).connect(gn);let o=gn;
-    if(ac.createStereoPanner){const pn=ac.createStereoPanner();pn.pan.value=side;gn.connect(pn);o=pn}
-    o.connect(out);const w=ac.createGain();w.gain.value=echo;o.connect(w).connect(wet);src.start(now+t);run.srcs.push(src)};
-  if(plan)plan.bufs.forEach((b,i)=>put(b,times[i],(funny?[1,.85,.75]:[1,.62,.36])[i],9500/(1+i*(funny?.45:1.6)),[0,-.6,.75][i],.18+(funny?.12:.2)*i));
-  if(funny)put(plan.last,endAt,.8,12000,0,.22);
+  const run={out,wet,srcs:[]};playing=run;
+  if(buf)ECHO.forEach((E,i)=>{const src=ac.createBufferSource();src.buffer=buf;src.playbackRate.value=rate;
+    const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=9500/(1+i*1.6);
+    const gn=ac.createGain();gn.gain.value=[1,.62,.36][i];src.connect(f).connect(gn);let o=gn;
+    if(ac.createStereoPanner){const pn=ac.createStereoPanner();pn.pan.value=[0,-.6,.75][i];gn.connect(pn);o=pn}
+    o.connect(out);const w=ac.createGain();w.gain.value=.07+.24*i;o.connect(w).connect(wet);
+    src.start(now+i*gap);run.srcs.push(src)});
   run.timer=setTimeout(()=>{if(playing===run)playing=null},total*1000+500);
-  return run}
-
-/* ================= little sketches: three echoes and a punchline =================
-   Built from the already changed voice, so posts only ever carry the changed voice plus which sketch to play. */
-const TELL={squirrel:'도토리를 너무 많이 먹은 다람쥐예요',monster:'무서운 척하는 괴물이에요',robot:'배터리가 간당간당한 로봇이에요'};
-const KINDS=['squirrel','monster','robot'];
-/* play x at a speed that can change along the way: rate(0..1) */
-function ride(x,rate){const o=[];let p=0;while(p<x.length-1){const a=p|0,f=p-a;o.push(x[a]*(1-f)+x[a+1]*f);p+=Math.max(.06,typeof rate==='number'?rate:rate(p/x.length))}
-  const y=Float32Array.from(o),n=y.length;for(let i=0;i<150&&i<n;i++){y[i]*=i/150;y[n-1-i]*=i/150}return y}
-const glue=(sr,...parts)=>{const a=parts.map(p=>typeof p==='number'?new Float32Array(p*sr|0):p),y=new Float32Array(a.reduce((n,p)=>n+p.length,0));let o=0;for(const p of a){y.set(p,o);o+=p.length}return y};
-/* a tone whose pitch follows hz(0..1); shape 0 soft, 1 buzzy */
-function tone(sr,sec,hz,vol=.5,shape=0){const n=sec*sr|0,y=new Float32Array(n);let ph=0;
-  for(let i=0;i<n;i++){const k=i/n;ph+=2*Math.PI*(typeof hz==='number'?hz:hz(k))/sr;const s=Math.sin(ph);y[i]=vol*(shape?Math.tanh(s*4)*.7:s+.25*Math.sin(2*ph))*Math.min(1,i/(sr*.006),(n-i)/(sr*.02))}return y}
-const SFX={
-  crunch(sr){const y=new Float32Array(sr*1.25|0);for(let c=0;c<11;c++){const at=(c*.085+(c>5?.22:0))*sr|0,n=sr*.05|0;let l=0;for(let i=0;i<n;i++){const w=Math.random()*2-1,h=w-l;l=w;if(at+i<y.length)y[at+i]+=h*.4*Math.exp(-i/(sr*.007))*(Math.random()<.35?1.6:.6)}}return y},
-  squeak:sr=>glue(sr,tone(sr,.09,k=>1900+1500*k,.5),.05,tone(sr,.16,k=>2500+1300*Math.sin(k*3),.55)),
-  hic:sr=>glue(sr,.07,tone(sr,.085,k=>620+1500*k*k,.75),.12),
-  whistle:sr=>glue(sr,tone(sr,.95,k=>1900*Math.pow(.2,k)*(1+.03*Math.sin(k*48)),.5),.06,tone(sr,.05,k=>300+900*k,.8)),
-  burp(sr){const n=sr*1.15|0,y=new Float32Array(n);let ph=0,a1=0,a2=0,b1=0,b2=0,j=1;const res=(f,q)=>{const r=Math.exp(-Math.PI*f/q/sr);return[2*r*Math.cos(2*Math.PI*f/sr),-r*r]},[p1,p2]=res(430,5),[q1,q2]=res(980,7);
-    for(let i=0;i<n;i++){const k=i/n;ph+=(88-42*k)*j/sr;let e=0;if(ph>=1){ph-=1;j=.75+Math.random()*.6;e=.7+Math.random()*.6}e+=(Math.random()*2-1)*.02;
-      const a=e+p1*a1+p2*a2;a2=a1;a1=a;const b=e+q1*b1+q2*b2;b2=b1;b1=b;y[i]=(a+.6*b)*Math.min(1,k*14,(1-k)*4)*(.75+.25*Math.sin(k*23))}let m=0;for(const v of y)m=Math.max(m,Math.abs(v));return y.map(v=>Math.tanh(v/m*2.2)*.8)},
-  empty:sr=>glue(sr,tone(sr,.12,988,.4,1),.09,tone(sr,.12,988,.4,1),.16,tone(sr,.9,k=>420*Math.pow(.09,k),.5,1)),
-  reboot:sr=>glue(sr,tone(sr,.17,150,.5,1),.05,tone(sr,.22,115,.5,1),.4,...[523,659,784,1047].map((f,i)=>tone(sr,i===3?.34:.1,f,.42,1)))
-};
-/* [the three echoes, punchline sound, what flies past at the end, size of the words for each echo] */
-function sketch(x,sr,kind,v){const tail=x.length>4*sr?x.slice(-3.4*sr|0):x,cut=(a,b)=>tail.slice(a*tail.length|0,b*tail.length|0);
-  if(kind==='squirrel')return v?
-    /* hiccups */ {takes:[x,glue(sr,cut(0,.45),SFX.hic(sr),cut(.45,1)),glue(sr,ride(cut(0,.3),1.1),SFX.hic(sr),ride(cut(.3,.62),1.15),SFX.hic(sr),ride(cut(.62,1),1.2))],end:glue(sr,SFX.hic(sr),.18,SFX.hic(sr),SFX.squeak(sr)),tag:'딸꾹!',size:[1,1,1]}:
-    /* sugar rush */ {takes:[x,ride(tail,1.28),ride(tail,k=>1.55+.7*k)],end:glue(sr,SFX.crunch(sr),.1,SFX.squeak(sr)),tag:'오도독, 찍!',size:[1,.75,.55]};
-  if(kind==='monster')return v?
-    /* bigger and bigger, then manners fail */ {takes:[x,ride(tail,.86),ride(tail,.74)],end:SFX.burp(sr),tag:'끄어억…',size:[1,1.25,1.55]}:
-    /* the costume deflates */ {takes:[x,ride(tail,k=>1.15+.5*k),ride(tail,k=>2.1+.7*k)],end:SFX.whistle(sr),tag:'(사실 나 겁쟁이야)',size:[1.25,.8,.42]};
-  if(kind==='robot'){if(v){const s=Math.min(.14*sr,tail.length*.2)|0,mid=tail.length*.5|0,on=Math.max(0,tail.findIndex(q=>Math.abs(q)>.2)),a=tail.slice(on,on+s),b=tail.slice(mid,mid+s);
-      /* jammed */ return{takes:[x,glue(sr,a,.03,a,.03,a,.03,tail),glue(sr,a,.02,a,.02,tail.slice(0,mid),b,.02,b,.02,b,.02,b,.02,ride(b,.7),.02,ride(b,.5))],end:SFX.reboot(sr),tag:'오류! 다시 켜는 중',size:[1,1,1]}}
-    /* running out of battery */ return{takes:[x,ride(tail,k=>.95-.2*k),ride(tail,k=>.95*Math.pow(1-k,.6)+.2)],end:SFX.empty(sr),tag:'배터리 0%',size:[1,.95,.85]}}
-  return{takes:[x,x,x],end:null,tag:null,size:[1,1,1]}}
+  return {gap,total}}
 
 /* ================= screens ================= */
 const intro=document.getElementById('intro'),forest=document.getElementById('forest');
@@ -568,11 +517,9 @@ async function finish(){const no=shoutNo;
   if(!voiceBuf){idle();say('소리가 들리지 않았어요. 조금 더 크게 외쳐 주세요.');return}
   fxCache.clear();const buf=await fx(voice);
   const asked=sttReady?transcribe(voiceBuf).then(t=>{if(no===shoutNo)gotText(t)}).catch(()=>{}).then(()=>{if(no===shoutNo)text.placeholder=PH}):null;
-  buf.v=Math.random()*2|0;const run=playEcho(buf);openSheet(!!asked);
-  const t0=performance.now();if(asked)await Promise.race([asked,new Promise(r=>setTimeout(r,2200))]);
-  if(no===shoutNo&&playing===run)flyWords(shouted(heard||cry()),skip(run,performance.now()-t0))}
-/* words that start late still keep step with the sound */
-const skip=(run,ms)=>({...run,times:run.times.map(t=>t-ms/1000),endAt:run.endAt-ms/1000});
+  const {gap}=playEcho(buf);openSheet(!!asked);
+  if(asked)await Promise.race([asked,new Promise(r=>setTimeout(r,2200))]);
+  if(no===shoutNo&&playing)flyWords(shouted(heard||cry()),gap)}
 mic.addEventListener('pointerdown',ev=>{ev.preventDefault();pressedAt=performance.now();
   if(phase==='idle'){try{mic.setPointerCapture(ev.pointerId)}catch(_){}start()}else if(phase==='rec')stop()});
 /* released after a real hold: stop. A quick tap keeps listening until the next tap. */
@@ -616,21 +563,21 @@ function pulses(x,f0,{pulse,size,slow}){const at=t=>f0[Math.min(f0.length-1,t*10
 /* even out loud and quiet words, and hush the room noise between them */
 function level(x,amt){const y=new Float32Array(x.length);let e=0;for(let i=0;i<x.length;i++){const a=Math.abs(x[i]);e+=(a-e)*(a>e?.01:.0006);y[i]=x[i]/Math.pow(Math.max(e,.05),amt)*Math.min(1,(e/.02)**2)}return y}
 const MAKE={
-  squirrel(x,f0){let y=pulses(x,f0,{pulse:(t,f)=>Math.min(1150,f*2.15*(1+.035*Math.sin(t*2*Math.PI*9))),size:1.42,slow:.84});
-    y=eq(eq(eq(y,'hp',320),'pk',3400,1,5),'pk',1500,.9,2);return level(y,.35)},
-  monster(x,f0){const main=pulses(x,f0,{pulse:(t,f)=>Math.max(48,f*.5),size:.76,slow:1.14}),deep=pulses(x,f0,{pulse:(t,f)=>Math.max(30,f*.25),size:.66,slow:1.14});
-    let y=new Float32Array(main.length),r=0;for(let i=0;i<y.length;i++){r+=(Math.random()*2-1-r)*.02;const growl=1-.38*(.5+.5*Math.sin(2*Math.PI*31*i/FS+r*9));y[i]=(main[i]+.7*deep[i])*growl}
-    y=level(y,.4);let top=0;for(const v of y)top=Math.max(top,Math.abs(v));y=y.map(v=>Math.tanh(v/top*3.2)+.12*Math.tanh(v/top*9));
-    y=eq(eq(eq(eq(y,'pk',130,.8,6),'pk',2300,.9,4),'lp',5200),'hp',45);
-    const D=FS*.043|0,D2=FS*.071|0;for(let i=D;i<y.length;i++)y[i]+=.2*y[i-D]+.12*(y[i-D2]||0);return y},
-  robot(x,f0){const v=f0.filter(Boolean).sort((a,b)=>a-b),mid=v[v.length>>1]||160;let note=130,hold=-1;
-    /* flat, stepped notes: a machine reading the words out */
-    const y0=pulses(x,f0,{pulse:(t,f)=>{if(t>hold){note=f>mid*1.12?174.6:f<mid*.9?110:130.8;hold=t+.16}return note},size:1.04,slow:1.04});
-    let y=new Float32Array(y0.length),sh=0;const D=FS/261.6|0;
-    for(let i=0;i<y.length;i++){if(i%3===0)sh=Math.round(y0[i]*40)/40;y[i]=.72*y0[i]+.28*sh+.42*(y[i-D]||0);}
-    for(let i=y.length-1;i>=0;i--)y[i]=y[i]*(.86+.14*Math.sign(Math.sin(2*Math.PI*52*i/FS)));
-    return level(eq(eq(eq(y,'hp',170),'pk',2600,.8,5),'lp',7000),.35)}
+  /* tiny and quick: high, bright, very small body */
+  squirrel(x,f0){const y=pulses(x,f0,{pulse:around(f0,460,1.5,3.4,900),size:1.5,slow:.9});
+    return level(eq(eq(eq(y,'hp',380),'pk',3600,.9,5),'pk',1700,.9,3),.35)},
+  /* huge and slow: very low, big body, a little gravel; consonants are lifted so the words still read */
+  monster(x,f0){const deep=around(f0,78,.2,.6,130),main=pulses(x,f0,{pulse:deep,size:.7,slow:1.16}),sub=pulses(x,f0,{pulse:(t,f)=>deep(t,f)/2,size:.66,slow:1.16});
+    let y=new Float32Array(main.length),r=0;for(let i=0;i<y.length;i++){r+=(Math.random()*2-1-r)*.02;y[i]=(main[i]+.35*sub[i])*(1-.2*(.5+.5*Math.sin(2*Math.PI*27*i/FS+r*9)))}
+    y=level(y,.4);let top=0;for(const v of y)top=Math.max(top,Math.abs(v));y=y.map(v=>Math.tanh(v/top*2));
+    return eq(eq(eq(eq(y,'pk',120,.8,5),'pk',2400,.8,8),'lp',8500),'hp',45)},
+  /* one unchanging note with a metal ring */
+  robot(x,f0){const y0=pulses(x,f0,{pulse:()=>123.5,size:1,slow:1.05}),y=new Float32Array(y0.length),D=Math.round(FS/247),D2=Math.round(FS/370);
+    for(let i=0;i<y.length;i++)y[i]=y0[i]+.5*(y[i-D]||0)-.28*(y0[i-D2]||0);
+    return level(eq(eq(eq(y,'hp',200),'pk',2700,.8,6),'lp',9000),.35)}
 };
+/* same character whoever shouts: moves the middle of the voice to one pitch and keeps its ups and downs */
+function around(f0,to,min,max,top){const v=f0.filter(Boolean).sort((a,b)=>a-b),k=Math.max(min,Math.min(max,to/(v[v.length>>1]||200)));return (t,f)=>Math.min(top,f*k)}
 /* same loudness for all three, with soft peaks */
 function morph(x,kind){const y=MAKE[kind](x,track(x));let peak=0;for(const v of y)peak=Math.max(peak,Math.abs(v));peak=peak||1;
   let q=0,n=0;for(const v of y){const a=v/peak;if(Math.abs(a)>.02){q+=a*a;n++}}const k=Math.min(6,.3/Math.sqrt(q/(n||1)||1))/peak;
@@ -638,7 +585,7 @@ function morph(x,kind){const y=MAKE[kind](x,track(x));let peak=0;for(const v of 
 async function resampled(buf,sr){const oc=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,Math.ceil(buf.duration*sr),sr),s=oc.createBufferSource();
   s.buffer=buf;s.connect(oc.destination);s.start();return (await oc.startRendering()).getChannelData(0)}
 async function fx(kind){const src=voiceBuf;if(!src||fxCache.has(kind))return fxCache.get(kind)||null;
-  const y=morph(await resampled(src,FS),kind),out=ac.createBuffer(1,y.length,FS);out.getChannelData(0).set(y);out.kind=kind;out.v=0;
+  const y=morph(await resampled(src,FS),kind),out=ac.createBuffer(1,y.length,FS);out.getChannelData(0).set(y);
   if(src===voiceBuf)fxCache.set(kind,out);return out}
 
 /* ================= shared forest (Supabase) ================= */
@@ -650,21 +597,18 @@ const adminKey=(location.hash.match(/k=([0-9a-f]+)/)||[])[1]||null;
 async function rpc(fn,args){const res=await fetch(API+fn,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY},body:JSON.stringify(args)});
   const t=await res.text(),j=t?JSON.parse(t):null;if(!res.ok)throw new Error(j&&j.message||'network');return j}
 /* mono mu-law: small, and every browser can play it back because we decode it ourselves */
-/* posts start with 4 bytes: 255, 0, then 255 for 22 kHz or 254 for 16 kHz, then which sketch (0 none).
-   Without the mark it is plain 16 kHz (the first posts, and speech to text). */
-async function packVoice(buf,plain){const sr=plain||buf.duration>=8.6?16000:22050,d=await resampled(buf,sr),h=plain?0:4,n=d.length+h,u=new Uint8Array(n);
-  if(h)u.set([255,0,sr===22050?255:254,buf.kind?1+KINDS.indexOf(buf.kind)*2+(buf.v||0):0]);
+/* posts are 22 kHz and start with a 4-byte mark; without the mark it is 16 kHz (older posts, speech to text) */
+async function packVoice(buf,sr=buf.duration<8.6?22050:16000){const d=await resampled(buf,sr),h=sr===22050?4:0,n=d.length+h,u=new Uint8Array(n);u.set([255,0,255,0].slice(0,h));
   for(let i=h;i<n;i++){const x=Math.max(-1,Math.min(1,d[i-h]));u[i]=Math.round((Math.sign(x)*Math.log(1+255*Math.abs(x))/Math.log(256)+1)*127.5)}
   let str='';for(let i=0;i<n;i+=8192)str+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(str)}
-function unpackVoice(b64){const s=atob(b64),mark=s.startsWith('\xff\0\xff')||s.startsWith('\xff\0\xfe'),str=mark?s.slice(4):s,n=str.length,b=ac.createBuffer(1,n,mark&&s.charCodeAt(2)===255?22050:16000),d=b.getChannelData(0),c=mark?s.charCodeAt(3):0;
-  if(c>0&&c<=KINDS.length*2){b.kind=KINDS[(c-1)>>1];b.v=(c-1)&1}
+function unpackVoice(b64){const s=atob(b64),hi=s.startsWith('\xff\0\xff'),str=hi||s.startsWith('\xff\0\xfe')?s.slice(4):s,n=str.length,b=ac.createBuffer(1,n,hi?22050:16000),d=b.getChannelData(0);
   for(let i=0;i<n;i++){const y=str.charCodeAt(i)/127.5-1;d[i]=Math.sign(y)*(Math.pow(256,Math.abs(y))-1)/255}return b}
 /* speech to text on our server; until it is switched on, sttReady stays false and people type */
 const STT=API.replace('/rest/v1/rpc/','/functions/v1/bam-stt');
 async function askSTT(){try{const r=await fetch(STT,{headers:{apikey:KEY}});sttReady=!!(await r.json()).ready}catch(_){sttReady=false}}
 askSTT();
 async function transcribe(buf){const c=new AbortController(),t=setTimeout(()=>c.abort(),9000);
-  try{const r=await fetch(STT,{method:'POST',signal:c.signal,headers:{'Content-Type':'application/json',apikey:KEY},body:JSON.stringify({dev,audio:await packVoice(buf,true)})});
+  try{const r=await fetch(STT,{method:'POST',signal:c.signal,headers:{'Content-Type':'application/json',apikey:KEY},body:JSON.stringify({dev,audio:await packVoice(buf,16000)})});
     if(!r.ok)throw new Error('stt');return (await r.json()).text||''}finally{clearTimeout(t)}}
 
 /* ================= after the shout: fix the words, try other voices, post or film ================= */
@@ -676,8 +620,8 @@ for(const id of ['voicesA','voicesB'])for(const [k,e,n] of VOICES){const b=docum
   const i=document.createElement('b');i.textContent=e;b.append(i,n);b.onclick=()=>pickVoice(k,id==='voicesB');$(id).append(b)}
 function paintVoice(){for(const b of document.querySelectorAll('.voices button'))b.setAttribute('aria-pressed',b.dataset.v===voice)}
 async function pickVoice(k,replay){voice=k;store.set('bam_voice',k);paintVoice();
-  if(replay){tellPost();const b=await fx(k);if(voice===k&&!sheet.hidden&&b){b.v=b.v==null?Math.random()*2|0:1-b.v;flyWords(shouted(text.value.trim()||cry()),playEcho(b))}return}
-  say(TELL[k])}
+  if(replay){tellPost();const b=await fx(k);if(voice===k&&!sheet.hidden){const {gap}=playEcho(b);flyWords(shouted(text.value.trim()||cry()),gap)}return}
+  say(VOICES.find(v=>v[0]===k)[2]+' 목소리로 바뀌어 돌아와요')}
 paintVoice();
 text.addEventListener('input',()=>text.dataset.touched='1');$('withVoice').onchange=tellPost;
 function openSheet(waiting){idle();delete text.dataset.touched;text.value=heard;text.placeholder=waiting?'글로 바꾸고 있어요':HOW();paintVoice();tellPost();
@@ -728,8 +672,8 @@ $('mkvideo').onclick=async()=>{const body=text.value.trim()||cry();
     clip={file:new File([blob],'bamboo-echo.'+(mp4?'mp4':'webm'),{type:blob.type}),url:URL.createObjectURL(blob)};
     $('video').src=clip.url;$('share').hidden=!(navigator.canShare&&navigator.canShare({files:[clip.file]}));$('vsheet').hidden=false};
   vr.start(1000);
-  const run=playEcho(vbuf);flyWords(shouted(body),run);
-  setTimeout(()=>{if(vr.state!=='inactive')vr.stop()},Math.max(run.total,run.endAt+(run.tag?3.3:2))*1000)};
+  const {gap,total}=playEcho(vbuf);flyWords(shouted(body),gap);
+  setTimeout(()=>{if(vr.state!=='inactive')vr.stop()},Math.max(total,gap*2+4.4)*1000)};
 $('share').onclick=async()=>{try{await navigator.share({files:[clip.file],title:'대나무숲'})}catch(e){if(e.name!=='AbortError')$('save').click()}};
 $('save').onclick=()=>{const a=document.createElement('a');a.href=clip.url;a.download=clip.file.name;document.body.append(a);a.click();a.remove()};
 $('vclose').onclick=()=>{$('video').pause();$('vsheet').hidden=true;sheet.hidden=false};
@@ -763,8 +707,8 @@ function card(p){const c=el('article','reel');c.post=p;
   meta.append(act);c.append(meta);seen.observe(c);return c}
 async function play(c){const p=c.post,run=++feedRun;stopEcho();const buf=await getVoice(p);
   if(run!==feedRun||current!==c||reels.hidden)return;
-  const run_=playEcho(buf);flyWords(p.body,run_,true);const t=c.querySelector('.say');
-  run_.size.map((s,i)=>s*(run_.tag?1:[1,.6,.35][i])).forEach((k,i)=>setTimeout(()=>{if(run!==feedRun||current!==c)return;t.style.setProperty('--p',k);t.classList.remove('boom');void t.offsetWidth;t.classList.add('boom')},run_.times[i]*1000+50))}
+  const {gap}=playEcho(buf);flyWords(p.body,gap,true);const t=c.querySelector('.say');
+  [1,.6,.35].forEach((k,i)=>setTimeout(()=>{if(run!==feedRun||current!==c)return;t.style.setProperty('--p',k);t.classList.remove('boom');void t.offsetWidth;t.classList.add('boom')},i*gap*1000+50))}
 const seen=new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting||current===e.target)continue;
   const c=e.target;current=c;if(!c.post){feedRun++;stopEcho();if(more&&list.length)load();continue}
   const i=list.indexOf(c.post);reelYaw=Math.sin(i*1.9)*.55;pulse+=.4;play(c);
