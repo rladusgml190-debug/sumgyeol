@@ -1,5 +1,5 @@
 // 숨결 서비스 워커: 알림 받기 + 바다가 끊겨도 열리게(숨결 첫 화면만 저장)
-const CACHE = 'sumgyeol-v1';
+const CACHE = 'sumgyeol-v2';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

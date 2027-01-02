@@ -26,7 +26,8 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Nanum+Pen+Script&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 /* 한 화면: 캔버스 바닷가 전체, 하늘 위에 호흡 안내, 모래는 그대로 손글씨 캔버스 */
 :root {
@@ -37,9 +38,9 @@
   --cream: #fbf6ee;
   --accent: #4f8a8b;
   --accent-ink: #ffffff;
-  --f-display: 'Gowun Batang', 'Nanum Myeongjo', serif;
-  --f-body: 'Gowun Dodum', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
-  --f-hand: 'Nanum Pen Script', 'Gowun Dodum', cursive;
+  --f-display: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --f-body: var(--f-display);
+  --f-hand: 'Nanum Pen Script', var(--f-display), cursive;
   color-scheme: light;
 }
 html, body { height: 100%; overflow: hidden; }
@@ -67,7 +68,7 @@ body { word-break: keep-all; background: var(--sage); color: var(--ink); font-fa
 
 .guide { margin-top: 5vh; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; text-shadow: 0 1px 10px rgba(255,246,236,.85); }
 .time-chip { font-size: 12px; color: var(--ink-soft); background: rgba(251,246,238,.7); border-radius: 999px; padding: 4px 12px; font-variant-numeric: tabular-nums; text-shadow: none; }
-.cue { font-family: var(--f-display); font-size: clamp(30px, 8vw, 44px); margin: 0; text-wrap: balance; }
+.cue { font-family: var(--f-display); font-weight: 600; letter-spacing: -.025em; font-size: clamp(28px, 7.6vw, 40px); line-height: 1.25; margin: 0; text-wrap: balance; }
 .count { font-size: 15px; color: var(--ink); margin: 0; min-height: 1.4em; font-variant-numeric: tabular-nums; text-wrap: balance; max-width: 30ch; line-height: 1.5; }
 .bar { width: min(220px, 60vw); height: 3px; border-radius: 3px; background: rgba(251,246,238,.6); overflow: hidden; }
 .bar i { display: block; height: 100%; width: 0%; background: var(--accent); transition: width .5s linear; }
@@ -90,7 +91,7 @@ body { word-break: keep-all; background: var(--sage); color: var(--ink); font-fa
 body.at-intro #app { opacity: 0; pointer-events: none; }
 #app { transition: opacity 1s ease; z-index: 3; }
 .door-top { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; animation: drift 1.6s ease both; }
-.door-top h1 { font-family: var(--f-display); font-size: clamp(32px, 9vw, 46px); margin: 0; letter-spacing: -.01em; text-shadow: 0 2px 18px rgba(255,244,232,.9); }
+.door-top h1 { font-family: var(--f-display); font-weight: 700; font-size: clamp(34px, 9vw, 46px); margin: 0; letter-spacing: -.03em; text-shadow: 0 2px 18px rgba(255,244,232,.9); }
 .door-top .lede { margin: 0; font-size: 15px; line-height: 1.6; color: var(--ink); text-shadow: 0 1px 10px rgba(255,244,232,.95); }
 .door-bottom { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; animation: drift 1.6s .5s ease both; }
 .snd { font: inherit; font-size: 13px; display: inline-flex; align-items: center; gap: 8px; color: var(--ink); background: rgba(251,246,238,.8); border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px 7px 10px; cursor: pointer; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
@@ -195,6 +196,66 @@ details.why ul { margin: 10px 0 0; padding-left: 18px; display: grid; gap: 6px; 
 .preview-note img { width: 38px; height: 38px; border-radius: 9px; }
 .preview-note div { display: grid; gap: 1px; font-size: 13px; }
 .preview-note b { font-size: 13.5px; }
+/* ---- 2026-12-31 UI 다듬기 ---- */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.brand { font-weight: 700; letter-spacing: -.02em; font-size: 16px; }
+.chip { font-weight: 500; letter-spacing: -.01em; }
+.top-r { gap: 8px; }
+.chip.icon, .chip.bell { width: 40px; height: 40px; padding: 0; display: inline-grid; place-items: center; }
+.chip.icon svg, .chip.bell svg { width: 20px; height: 20px; }
+#sound .i-off, #sound[aria-pressed="false"] .i-on { display: none; }
+#sound[aria-pressed="false"] .i-off { display: block; }
+.count { font-size: 15.5px; line-height: 1.6; }
+.bar { height: 4px; width: min(240px, 64vw); }
+body.m-write .bar { visibility: hidden; }
+.mood > span { background: none; padding: 0; font-size: 13.5px; font-weight: 500; text-shadow: 0 1px 10px rgba(255,246,236,.9); }
+.mood button { font-size: 14px; padding: 8px 16px; min-height: 38px; font-weight: 500; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+body.night .mood > span { color: #eef3f1; text-shadow: 0 1px 12px rgba(5,12,28,.9); }
+.tools { gap: 10px; }
+.tools .chip { font-size: 15px; padding: 12px 22px; min-height: 46px; border-radius: 999px; }
+.tools .chip.solid { box-shadow: 0 6px 20px rgba(40,80,80,.28); }
+.tools .chip.link { flex-basis: 100%; max-width: max-content; background: none; border: 0; backdrop-filter: none; -webkit-backdrop-filter: none; text-decoration: underline; text-underline-offset: 4px; font-size: 14px; padding: 6px 10px; min-height: 0; color: var(--ink); text-shadow: 0 1px 10px rgba(255,246,236,.9); }
+body.night .tools .chip.link { color: #eef3f1; text-shadow: 0 1px 10px rgba(5,12,28,.9); }
+.unlock { border-radius: 20px; padding: 14px 18px; }
+
+/* 광고 자리: 쓰고 숨 고르는 동안엔 숨기고, 끝 화면에서만 보여요 */
+.ad-slot { display: none; width: min(320px, 100%); height: 50px; box-sizing: border-box; border-radius: 10px; border: 1px dashed rgba(52,71,74,.35); background: rgba(251,246,238,.55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); place-items: center; pointer-events: auto; }
+.ad-slot span { font-size: 11.5px; letter-spacing: .04em; color: var(--ink-soft); }
+body.m-end .ad-slot.live { display: grid; }
+body.night .ad-slot { background: rgba(20,28,44,.55); border-color: rgba(238,243,241,.3); }
+body.night .ad-slot span { color: #b8c6c8; }
+/* ---- 2027-01-02 UX 스킬 점검 반영 ---- */
+/* 아이콘 + 글자 이름, 터치 영역 44px */
+.chip.icon, .chip.bell { width: auto; height: 44px; padding: 0 16px 0 12px; display: inline-flex; align-items: center; gap: 4px; font-size: 14px; }
+/* 글자 크기: 본문 16px, 작은 글씨도 12px 이상 */
+.brand small { font-size: 12px; }
+.count { font-size: 16px; }
+.time-chip, .together { font-size: 13px; padding: 4px 12px; }
+.mood > span { font-size: 15px; }
+.mood button { font-size: 15px; padding: 8px 16px; min-height: 44px; }
+.unlock p { font-size: 15px; }
+.pebbles .pb { font-size: 12px; }
+.waves h3 { font-size: 15px; } .waves .cap { font-size: 12px; }
+.tools .chip { font-size: 16px; padding: 12px 24px; min-height: 48px; }
+.tools .chip.link { font-size: 15px; }
+/* 모래 위 안내 */
+.sand-hint { position: fixed; left: 0; right: 0; top: 78%; margin: 0; text-align: center; font-size: 17px; font-weight: 500; color: rgba(86,62,40,.72); pointer-events: none; opacity: 0; transition: opacity .6s ease; }
+body.m-write:not(.inked) .sand-hint { opacity: 1; animation: hintPulse 2.8s ease-in-out infinite; }
+body.night .sand-hint { color: rgba(236,241,248,.82); text-shadow: 0 1px 10px rgba(5,12,28,.8); }
+@keyframes hintPulse { 50% { opacity: .55; } }
+@media (prefers-reduced-motion: reduce) { body.m-write:not(.inked) .sand-hint { animation: none; } }
+/* 밤에는 카드도 어두운 면으로 */
+body.night .unlock, body.night .waves { background: rgba(24,33,50,.82); border-color: rgba(238,243,241,.14); }
+body.night .unlock p, body.night .waves h3 { color: #eef3f1; }
+body.night .pebbles .pb, body.night .waves .cap { color: #b8c6c8; }
+body.night .chip:not(.solid):not(.link), body.night .mood button:not([aria-pressed="true"]), body.night .time-chip, body.night .together { background: rgba(24,33,50,.72); color: #eef3f1; border-color: rgba(238,243,241,.18); }
+
+.brand, .brand small { text-shadow: 0 1px 10px rgba(255,248,240,.95), 0 0 2px rgba(255,248,240,.8); }
+.brand small { color: var(--ink); opacity: .85; font-weight: 500; }
+body.night .brand, body.night .brand small { text-shadow: 0 1px 10px rgba(5,12,28,.95); }
+.mood > span { background: rgba(251,246,238,.78); padding: 4px 12px; border-radius: 999px; text-shadow: none; }
+body.night .mood > span { background: rgba(24,33,50,.72); text-shadow: none; }
+.door-top .lede { font-size: 16px; } .snd { font-size: 14px; min-height: 40px; }
 </style>
 
 <canvas id="sea" aria-label="바닷가 모래. 손가락이나 마우스로 모래 위에 글씨를 쓸 수 있어요"></canvas>
@@ -268,7 +329,7 @@ details.why ul { margin: 10px 0 0; padding-left: 18px; display: grid; gap: 6px; 
     <div class="brand">숨결<small id="modeName">한숨 호흡 · 1분</small></div>
     <div class="top-r">
       <button class="chip bell" id="bell" aria-label="숨 고를 시간 알림" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a5 5 0 0 0-5 5v3.2c0 .9-.3 1.8-.9 2.5L5 15h14l-1.1-1.3a3.9 3.9 0 0 1-.9-2.5V8a5 5 0 0 0-5-5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 18a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span id="bellLabel">알림</span></button>
-      <button class="chip" id="sound" aria-pressed="true">파도 소리 끄기</button>
+      <button class="chip icon" id="sound" aria-pressed="true" aria-label="파도 소리 끄기"><svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>소리</span></button>
     </div>
   </header>
 
@@ -295,14 +356,16 @@ details.why ul { margin: 10px 0 0; padding-left: 18px; display: grid; gap: 6px; 
     </div>
   </section>
 
+  <p class="sand-hint" aria-hidden="true">여기에 손가락으로 써 보세요</p>
   <section class="bottom">
     <div class="tools">
       <button class="chip solid" id="start" hidden>숨 고르기 시작</button>
       <button class="chip" id="stop" hidden>여기까지 할게요</button>
       <button class="chip solid" id="again" hidden>한 번 더 숨 고르기</button>
-      <button class="chip" id="shareSea" hidden>📷 내 바다 사진 보내기</button>
-      <button class="chip" id="endBell" hidden>🔔 매일 숨 고를 시간 알려 줘요</button>
+      <button class="chip" id="shareSea" hidden>내 바다 사진 보내기</button>
+      <button class="chip link" id="endBell" hidden>매일 숨 고를 시간 알려 줘요</button>
     </div>
+    <aside class="ad-slot" id="adSlot" aria-label="광고"><span>AD · 광고 자리 (320×50)</span></aside>
   </section>
 </div>
 
@@ -591,7 +654,7 @@ document.body.classList.add('at-intro');
     return Math.max(0, ac.currentTime - loopStartAt - lat);
   }
   function syncSoundUI() {
-    const sb = $('sound'); sb.textContent = soundOn ? '파도 소리 끄기' : '파도 소리 켜기'; sb.setAttribute('aria-pressed', String(soundOn));
+    const sb = $('sound'); sb.setAttribute('aria-label', soundOn ? '파도 소리 끄기' : '파도 소리 켜기'); sb.setAttribute('aria-pressed', String(soundOn));
     const playing = soundOn && !!ac;
     $('introSound').setAttribute('aria-pressed', String(playing));
     $('introSoundLabel').textContent = playing ? '파도 소리 끄기' : '파도 소리 켜기';
@@ -621,7 +684,7 @@ document.body.classList.add('at-intro');
   let mode = 'intro', modeT = 0, breathT = 0, t = 0, p = 0.3, wet = 0, lastInput = 0, foamAmt = 0, clockBase = 0;
   const strokes = [], words = [];
   let drawing = null;
-  const setMode = m => { mode = m; modeT = 0; try { renderTogether(); } catch (e) {} };
+  const setMode = m => { document.body.classList.remove('m-' + mode); mode = m; document.body.classList.add('m-' + m); modeT = 0; try { renderTogether(); } catch (e) {} };
   let lastCue = '', lastCount = '';
   function say(c, n) { if (c !== lastCue) { cueEl.textContent = c; lastCue = c; } n = String(n); if (n !== lastCount) { countEl.textContent = n; lastCount = n; } }
   const fmt = s => { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
@@ -646,7 +709,7 @@ document.body.classList.add('at-intro');
     setTimeout(() => { $('intro').hidden = true; }, 1200);
     toWrite();
     let seen = false; try { seen = localStorage.getItem('beach-onboarded') === '1'; } catch (e) {}
-    if (!seen) setTimeout(() => { $('onboard').hidden = false; $('obOk').focus(); }, 700);
+    try { localStorage.setItem('beach-onboarded', '1'); } catch (e) {}
   });
   let moodBefore = 0, moodAfter = 0;
   const moodEl = $('mood'), moodBtns = [...moodEl.querySelectorAll('button')];
@@ -911,7 +974,8 @@ document.body.classList.add('at-intro');
       const ck = calmClock(), c = (ck !== null ? ck : t) % CYC, ph = phase(c);
       p = 0.04 + 0.34 * waterAt(c);
       foamAmt = ph.seg.k === 'out' ? 0.3 * (1 - ph.x) : Math.max(0, foamAmt - dt);
-      if (mode === 'write') say('내려놓고 싶은 마음을 써요', hasInk() ? '다 썼으면 ‘숨 고르기 시작’을 눌러요' : '손가락으로 쓰면 돼요. 여기 쓴 글은 어디에도 저장되지 않아요');
+      if (mode === 'write') document.body.classList.toggle('inked', hasInk());
+      if (mode === 'write') say('내려놓고 싶은 마음을 써요', hasInk() ? '다 썼으면 아래 ‘숨 고르기 시작’을 눌러요' : '숨을 내쉴 때마다 파도가 조금씩 지워요. 어디에도 저장하지 않아요');
     } else if (mode === 'pre') {
       p += (PRE_REACH - p) * Math.min(1, dt * 0.8);
       say('편하게 앉아요', '어지러우면 언제든 평소대로 쉬어도 괜찮아요');
@@ -1055,9 +1119,9 @@ document.body.classList.add('at-intro');
       }
     }
     if (mode === 'write' && !hasInk()) {
-      x.font = `20px 'Gowun Dodum', sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle';
-      x.fillStyle = `rgba(110,82,54,${0.3 + 0.15 * Math.sin(t * 2)})`;
-      x.fillText('여기에 손가락으로 써보세요', W / 2, H * 0.83);
+      x.font = `20px 'Pretendard Variable', -apple-system, 'Apple SD Gothic Neo', sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle';
+      x.fillStyle = document.body.classList.contains('night') ? `rgba(232,238,246,${0.4 + 0.15 * Math.sin(t * 2)})` : `rgba(110,82,54,${0.38 + 0.15 * Math.sin(t * 2)})`;
+
     }
   }
   function draw() {
@@ -1082,9 +1146,9 @@ document.body.classList.add('at-intro');
 
     // 쓰기 안내 (빈 모래일 때)
     if (mode === 'write' && !hasInk()) {
-      ctx.font = `20px 'Gowun Dodum', sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillStyle = `rgba(110,82,54,${0.25 + 0.15 * Math.sin(t * 2)})`;
-      ctx.fillText('여기에 손가락으로 써보세요', W / 2, H * 0.83);
+      ctx.font = `20px 'Pretendard Variable', -apple-system, 'Apple SD Gothic Neo', sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = document.body.classList.contains('night') ? `rgba(232,238,246,${0.4 + 0.15 * Math.sin(t * 2)})` : `rgba(110,82,54,${0.38 + 0.15 * Math.sin(t * 2)})`;
+
     }
 
     // 바다
@@ -1263,7 +1327,7 @@ void main(){
   const TOD = {
     morning: { sky0: [.64, .74, .80], sky1: [.87, .84, .81], sky2: [.97, .80, .68], sunC: [1, .91, .82], glow: [1, .86, .72], sunR: 1, sunY: -.03, sunX: .68, sand: [1, 1, 1], deep: [.20, .41, .49], shallow: [.45, .74, .71], foam: [.97, .985, .98], haze: [.92, .85, .80], night: 0 },
     sunset:  { sky0: [.33, .36, .55], sky1: [.92, .57, .47], sky2: [1, .70, .40], sunC: [1, .88, .62], glow: [1, .62, .34], sunR: 1.5, sunY: -.006, sunX: .62, sand: [1, .84, .72], deep: [.17, .24, .36], shallow: [.62, .52, .46], foam: [1, .93, .86], haze: [1, .72, .52], night: 0 },
-    night:   { sky0: [.02, .04, .11], sky1: [.06, .10, .21], sky2: [.15, .19, .32], sunC: [.96, .95, .88], glow: [.62, .70, .86], sunR: .7, sunY: -.09, sunX: .76, sand: [.38, .42, .54], deep: [.03, .07, .14], shallow: [.09, .17, .24], foam: [.66, .73, .82], haze: [.17, .21, .32], night: 1 },
+    night:   { sky0: [.02, .04, .11], sky1: [.06, .10, .21], sky2: [.15, .19, .32], sunC: [.96, .95, .88], glow: [.62, .70, .86], sunR: .7, sunY: -.04, sunX: .8, sand: [.38, .42, .54], deep: [.03, .07, .14], shallow: [.09, .17, .24], foam: [.66, .73, .82], haze: [.17, .21, .32], night: 1 },
   };
   function todNow() {
     const h = (location.hash || '').slice(1);
