@@ -224,6 +224,38 @@ body.night .tools .chip.link { color: #eef3f1; text-shadow: 0 1px 10px rgba(5,12
 body.m-end .ad-slot { display: grid; }
 body.night .ad-slot { background: rgba(20,28,44,.55); border-color: rgba(238,243,241,.3); }
 body.night .ad-slot span { color: #b8c6c8; }
+/* ---- 2027-01-02 UX 스킬 점검 반영 ---- */
+/* 아이콘 + 글자 이름, 터치 영역 44px */
+.chip.icon, .chip.bell { width: auto; height: 44px; padding: 0 16px 0 12px; display: inline-flex; align-items: center; gap: 4px; font-size: 14px; }
+/* 글자 크기: 본문 16px, 작은 글씨도 12px 이상 */
+.brand small { font-size: 12px; }
+.count { font-size: 16px; }
+.time-chip, .together { font-size: 13px; padding: 4px 12px; }
+.mood > span { font-size: 15px; }
+.mood button { font-size: 15px; padding: 8px 16px; min-height: 44px; }
+.unlock p { font-size: 15px; }
+.pebbles .pb { font-size: 12px; }
+.waves h3 { font-size: 15px; } .waves .cap { font-size: 12px; }
+.tools .chip { font-size: 16px; padding: 12px 24px; min-height: 48px; }
+.tools .chip.link { font-size: 15px; }
+/* 모래 위 안내 */
+.sand-hint { position: fixed; left: 0; right: 0; top: 78%; margin: 0; text-align: center; font-size: 17px; font-weight: 500; color: rgba(86,62,40,.72); pointer-events: none; opacity: 0; transition: opacity .6s ease; }
+body.m-write:not(.inked) .sand-hint { opacity: 1; animation: hintPulse 2.8s ease-in-out infinite; }
+body.night .sand-hint { color: rgba(236,241,248,.82); text-shadow: 0 1px 10px rgba(5,12,28,.8); }
+@keyframes hintPulse { 50% { opacity: .55; } }
+@media (prefers-reduced-motion: reduce) { body.m-write:not(.inked) .sand-hint { animation: none; } }
+/* 밤에는 카드도 어두운 면으로 */
+body.night .unlock, body.night .waves { background: rgba(24,33,50,.82); border-color: rgba(238,243,241,.14); }
+body.night .unlock p, body.night .waves h3 { color: #eef3f1; }
+body.night .pebbles .pb, body.night .waves .cap { color: #b8c6c8; }
+body.night .chip:not(.solid):not(.link), body.night .mood button:not([aria-pressed="true"]), body.night .time-chip, body.night .together { background: rgba(24,33,50,.72); color: #eef3f1; border-color: rgba(238,243,241,.18); }
+
+.brand, .brand small { text-shadow: 0 1px 10px rgba(255,248,240,.95), 0 0 2px rgba(255,248,240,.8); }
+.brand small { color: var(--ink); opacity: .85; font-weight: 500; }
+body.night .brand, body.night .brand small { text-shadow: 0 1px 10px rgba(5,12,28,.95); }
+.mood > span { background: rgba(251,246,238,.78); padding: 4px 12px; border-radius: 999px; text-shadow: none; }
+body.night .mood > span { background: rgba(24,33,50,.72); text-shadow: none; }
+.door-top .lede { font-size: 16px; } .snd { font-size: 14px; min-height: 40px; }
 </style>
 
 <canvas id="sea" aria-label="바닷가 모래. 손가락이나 마우스로 모래 위에 글씨를 쓸 수 있어요"></canvas>
@@ -296,8 +328,8 @@ body.night .ad-slot span { color: #b8c6c8; }
   <header class="top">
     <div class="brand">숨결<small id="modeName">한숨 호흡 · 1분</small></div>
     <div class="top-r">
-      <button class="chip bell" id="bell" aria-label="숨 고를 시간 알림" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a5 5 0 0 0-5 5v3.2c0 .9-.3 1.8-.9 2.5L5 15h14l-1.1-1.3a3.9 3.9 0 0 1-.9-2.5V8a5 5 0 0 0-5-5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 18a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span id="bellLabel" class="sr">알림</span></button>
-      <button class="chip icon" id="sound" aria-pressed="true" aria-label="파도 소리 끄기"><svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+      <button class="chip bell" id="bell" aria-label="숨 고를 시간 알림" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a5 5 0 0 0-5 5v3.2c0 .9-.3 1.8-.9 2.5L5 15h14l-1.1-1.3a3.9 3.9 0 0 1-.9-2.5V8a5 5 0 0 0-5-5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 18a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span id="bellLabel">알림</span></button>
+      <button class="chip icon" id="sound" aria-pressed="true" aria-label="파도 소리 끄기"><svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>소리</span></button>
     </div>
   </header>
 
@@ -324,6 +356,7 @@ body.night .ad-slot span { color: #b8c6c8; }
     </div>
   </section>
 
+  <p class="sand-hint" aria-hidden="true">여기에 손가락으로 써 보세요</p>
   <section class="bottom">
     <div class="tools">
       <button class="chip solid" id="start" hidden>숨 고르기 시작</button>
@@ -676,7 +709,7 @@ document.body.classList.add('at-intro');
     setTimeout(() => { $('intro').hidden = true; }, 1200);
     toWrite();
     let seen = false; try { seen = localStorage.getItem('beach-onboarded') === '1'; } catch (e) {}
-    if (!seen) setTimeout(() => { $('onboard').hidden = false; $('obOk').focus(); }, 700);
+    try { localStorage.setItem('beach-onboarded', '1'); } catch (e) {}
   });
   let moodBefore = 0, moodAfter = 0;
   const moodEl = $('mood'), moodBtns = [...moodEl.querySelectorAll('button')];
@@ -941,7 +974,8 @@ document.body.classList.add('at-intro');
       const ck = calmClock(), c = (ck !== null ? ck : t) % CYC, ph = phase(c);
       p = 0.04 + 0.34 * waterAt(c);
       foamAmt = ph.seg.k === 'out' ? 0.3 * (1 - ph.x) : Math.max(0, foamAmt - dt);
-      if (mode === 'write') say('내려놓고 싶은 마음을 써요', hasInk() ? '다 썼으면 ‘숨 고르기 시작’을 눌러요' : '손가락으로 쓰면 돼요. 여기 쓴 글은 어디에도 저장되지 않아요');
+      if (mode === 'write') document.body.classList.toggle('inked', hasInk());
+      if (mode === 'write') say('내려놓고 싶은 마음을 써요', hasInk() ? '다 썼으면 아래 ‘숨 고르기 시작’을 눌러요' : '숨을 내쉴 때마다 파도가 조금씩 지워요. 어디에도 저장하지 않아요');
     } else if (mode === 'pre') {
       p += (PRE_REACH - p) * Math.min(1, dt * 0.8);
       say('편하게 앉아요', '어지러우면 언제든 평소대로 쉬어도 괜찮아요');
@@ -1087,7 +1121,7 @@ document.body.classList.add('at-intro');
     if (mode === 'write' && !hasInk()) {
       x.font = `20px 'Pretendard Variable', -apple-system, 'Apple SD Gothic Neo', sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle';
       x.fillStyle = document.body.classList.contains('night') ? `rgba(232,238,246,${0.4 + 0.15 * Math.sin(t * 2)})` : `rgba(110,82,54,${0.38 + 0.15 * Math.sin(t * 2)})`;
-      x.fillText('여기에 손가락으로 써보세요', W / 2, H * 0.83);
+
     }
   }
   function draw() {
@@ -1114,7 +1148,7 @@ document.body.classList.add('at-intro');
     if (mode === 'write' && !hasInk()) {
       ctx.font = `20px 'Pretendard Variable', -apple-system, 'Apple SD Gothic Neo', sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillStyle = document.body.classList.contains('night') ? `rgba(232,238,246,${0.4 + 0.15 * Math.sin(t * 2)})` : `rgba(110,82,54,${0.38 + 0.15 * Math.sin(t * 2)})`;
-      ctx.fillText('여기에 손가락으로 써보세요', W / 2, H * 0.83);
+
     }
 
     // 바다
